@@ -1,0 +1,152 @@
+<div class="faq-page">
+
+  <!-- PAGE HEADER -->
+
+  <header class="page-header">
+
+    <a class="brand-area" routerLink="/">
+
+      <i class="bi bi-droplet-fill brand-icon"></i>
+
+      <div>
+        <h2>Blood Donor <span>Connect</span></h2>
+        <p>Donate Blood • Save Lives</p>
+      </div>
+
+    </a>
+
+    <button
+      type="button"
+      class="back-btn"
+      routerLink="/">
+
+      <i class="bi bi-arrow-left"></i>
+      Back to Home
+
+    </button>
+
+  </header>
+
+
+  <!-- HERO SECTION -->
+
+  <section class="faq-hero">
+
+    <div class="hero-icon">
+
+      <i class="bi bi-question-circle-fill"></i>
+
+    </div>
+
+    <h1>Frequently Asked Questions</h1>
+
+    <p>
+      Find answers to common questions about
+      Blood Donor Connect and learn how to use our platform.
+    </p>
+
+  </section>
+
+
+  <!-- FAQ CONTENT -->
+
+  <main class="faq-container">
+
+    @for (
+      category of faqCategories;
+      track category.title;
+      let categoryIndex = $index
+    ) {
+
+      <section class="faq-category">
+
+        <!-- CATEGORY HEADING -->
+
+        <div class="category-heading">
+
+          <div class="category-icon">
+
+            <i [class]="'bi ' + category.icon"></i>
+
+          </div>
+
+          <h2>{{ category.title }}</h2>
+
+        </div>
+
+
+        <!-- QUESTIONS -->
+
+        <div class="faq-list">
+
+          @for (
+            item of category.questions;
+            track item.question;
+            let questionIndex = $index
+          ) {
+
+            <div
+              class="faq-item"
+              [class.active]="
+                isQuestionOpen(categoryIndex, questionIndex)
+              ">
+
+              <!-- QUESTION BUTTON -->
+
+              <button
+                type="button"
+                class="faq-question"
+                [attr.aria-expanded]="
+                  isQuestionOpen(categoryIndex, questionIndex)
+                "
+                [attr.aria-controls]="
+                  'faq-answer-' + categoryIndex + '-' + questionIndex
+                "
+                (click)="
+                  toggleQuestion(categoryIndex, questionIndex)
+                ">
+
+                <span>{{ item.question }}</span>
+
+                <i
+                  class="bi"
+                  [class.bi-chevron-up]="
+                    isQuestionOpen(categoryIndex, questionIndex)
+                  "
+                  [class.bi-chevron-down]="
+                    !isQuestionOpen(categoryIndex, questionIndex)
+                  "
+                  aria-hidden="true">
+                </i>
+
+              </button>
+
+
+              <!-- ANSWER -->
+
+              <div
+                class="faq-answer"
+                [id]="
+                  'faq-answer-' + categoryIndex + '-' + questionIndex
+                "
+                [hidden]="
+                  !isQuestionOpen(categoryIndex, questionIndex)
+                ">
+
+                <p>{{ item.answer }}</p>
+
+              </div>
+
+            </div>
+
+          }
+
+        </div>
+
+      </section>
+
+    }
+
+  </main>
+
+</div>

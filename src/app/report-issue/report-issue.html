@@ -1,0 +1,364 @@
+<div class="report-issue-page">
+
+  <!-- Header -->
+  <header class="page-header">
+    <a routerLink="/" class="brand">
+      <i class="bi bi-droplet-fill"></i>
+      <span>Blood Donor Connect</span>
+    </a>
+
+    <a routerLink="/" class="back-home">
+      <i class="bi bi-arrow-left"></i>
+      Back to Home
+    </a>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="report-hero">
+    <div class="hero-icon">
+      <i class="bi bi-shield-exclamation"></i>
+    </div>
+
+    <h1>Report an Issue</h1>
+
+    <p>
+      Help us maintain a safe, reliable and trusted
+      blood donation community.
+    </p>
+  </section>
+
+  <!-- Main Content -->
+  <main class="report-container">
+
+    <div class="report-card">
+
+      <div class="card-heading">
+        <div class="heading-icon">
+          <i class="bi bi-flag-fill"></i>
+        </div>
+
+        <div>
+          <h2>Submit a Report</h2>
+          <p>Please provide the details of the issue.</p>
+        </div>
+      </div>
+
+      <!-- Success Message -->
+      @if (successMessage) {
+        <div class="alert alert-success" role="status">
+          <i class="bi bi-check-circle-fill"></i>
+          {{ successMessage }}
+        </div>
+      }
+
+      <!-- Error Message -->
+      @if (errorMessage) {
+        <div class="alert alert-danger" role="alert">
+          <i class="bi bi-exclamation-circle-fill"></i>
+          {{ errorMessage }}
+        </div>
+      }
+
+      <!-- Report Form -->
+      <form
+        #issueForm="ngForm"
+        (ngSubmit)="submitReport(issueForm)"
+        novalidate
+      >
+
+        <fieldset [disabled]="isSubmitting">
+
+          <div class="form-row">
+
+            <!-- Full Name -->
+            <div class="form-group">
+
+              <label for="fullName">
+                Full Name <span class="required">*</span>
+              </label>
+
+              <div class="input-wrapper">
+                <i class="bi bi-person"></i>
+
+                <input
+                  id="fullName"
+                  type="text"
+                  name="fullName"
+                  class="form-control"
+                  placeholder="Enter your full name"
+                  [(ngModel)]="reportForm.fullName"
+                  #fullName="ngModel"
+                  maxlength="100"
+                  autocomplete="name"
+                  required
+                />
+              </div>
+
+              @if (fullName.invalid && fullName.touched) {
+                <small class="validation-error">
+                  Full name is required.
+                </small>
+              }
+
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+
+              <label for="email">
+                Email Address <span class="required">*</span>
+              </label>
+
+              <div class="input-wrapper">
+                <i class="bi bi-envelope"></i>
+
+                <input
+                  id="email"
+                  type="email"
+                  name="email"
+                  class="form-control"
+                  placeholder="Enter your email address"
+                  [(ngModel)]="reportForm.email"
+                  #email="ngModel"
+                  maxlength="150"
+                  autocomplete="email"
+                  required
+                  email
+                />
+              </div>
+
+              @if (email.invalid && email.touched) {
+                <small class="validation-error">
+                  Please enter a valid email address.
+                </small>
+              }
+
+            </div>
+
+          </div>
+
+          <!-- Issue Category -->
+          <div class="form-group">
+
+            <label for="category">
+              Issue Category <span class="required">*</span>
+            </label>
+
+            <div class="input-wrapper">
+              <i class="bi bi-list-task"></i>
+
+              <select
+                id="category"
+                name="category"
+                class="form-select"
+                [(ngModel)]="reportForm.category"
+                #category="ngModel"
+                required
+              >
+
+                <option value="" disabled>
+                  Select an issue category
+                </option>
+
+                @for (item of categories; track item) {
+                  <option [value]="item">
+                    {{ item }}
+                  </option>
+                }
+
+              </select>
+            </div>
+
+            @if (category.invalid && category.touched) {
+              <small class="validation-error">
+                Please select an issue category.
+              </small>
+            }
+
+          </div>
+
+          <!-- Subject -->
+          <div class="form-group">
+
+            <label for="subject">
+              Subject <span class="required">*</span>
+            </label>
+
+            <div class="input-wrapper">
+              <i class="bi bi-pencil-square"></i>
+
+              <input
+                id="subject"
+                type="text"
+                name="subject"
+                class="form-control"
+                placeholder="Briefly describe the issue"
+                [(ngModel)]="reportForm.subject"
+                #subject="ngModel"
+                maxlength="200"
+                required
+              />
+            </div>
+
+            @if (subject.invalid && subject.touched) {
+              <small class="validation-error">
+                Subject is required.
+              </small>
+            }
+
+          </div>
+
+          <!-- Description -->
+          <div class="form-group">
+
+            <label for="description">
+              Description <span class="required">*</span>
+            </label>
+
+            <textarea
+              id="description"
+              name="description"
+              class="form-control description-input"
+              placeholder="Explain the issue in detail..."
+              [(ngModel)]="reportForm.description"
+              #description="ngModel"
+              rows="6"
+              maxlength="2000"
+              required
+            ></textarea>
+
+            <div class="description-footer">
+
+              @if (description.invalid && description.touched) {
+                <small class="validation-error">
+                  Description is required.
+                </small>
+              }
+
+              <span class="character-count">
+                {{ reportForm.description.length }}/2000
+              </span>
+
+            </div>
+
+          </div>
+
+          <!-- Privacy Information -->
+          <div class="privacy-note">
+
+            <i class="bi bi-shield-lock-fill"></i>
+
+            <div>
+              <h4>Protect Your Privacy</h4>
+
+              <p>
+                Do not include passwords, financial details
+                or confidential medical information in your report.
+              </p>
+            </div>
+
+          </div>
+
+          <!-- Submit Button -->
+          <button
+            type="submit"
+            class="submit-btn"
+            [disabled]="isSubmitting"
+          >
+
+            @if (isSubmitting) {
+
+              <span
+                class="spinner-border spinner-border-sm"
+                aria-hidden="true"
+              ></span>
+
+              Submitting Report...
+
+            } @else {
+
+              <i class="bi bi-send-fill"></i>
+              Submit Report
+
+            }
+
+          </button>
+
+        </fieldset>
+
+      </form>
+
+    </div>
+
+    <!-- Information Section -->
+    <aside class="information-card">
+
+      <div class="information-heading">
+        <i class="bi bi-info-circle-fill"></i>
+        <h3>Before You Submit</h3>
+      </div>
+
+      <div class="information-item">
+        <i class="bi bi-check-circle"></i>
+        <p>Provide accurate and relevant information.</p>
+      </div>
+
+      <div class="information-item">
+        <i class="bi bi-check-circle"></i>
+        <p>Select the appropriate issue category.</p>
+      </div>
+
+      <div class="information-item">
+        <i class="bi bi-check-circle"></i>
+        <p>Avoid submitting duplicate reports.</p>
+      </div>
+
+      <div class="information-item">
+        <i class="bi bi-check-circle"></i>
+        <p>Use this feature responsibly.</p>
+      </div>
+
+      <div class="help-section">
+
+        <i class="bi bi-question-circle-fill"></i>
+
+        <h3>Need Help?</h3>
+
+        <p>
+          Visit our frequently asked questions
+          for common platform-related queries.
+        </p>
+
+        <a routerLink="/faq" class="faq-link">
+          View FAQs
+          <i class="bi bi-arrow-right"></i>
+        </a>
+
+      </div>
+
+      <div class="emergency-note">
+
+        <i class="bi bi-heart-pulse-fill"></i>
+
+        <h3>Need Blood Urgently?</h3>
+
+        <p>
+          This reporting form is not an emergency service.
+          Contact your treating hospital for urgent assistance.
+        </p>
+
+        <a
+          routerLink="/emergency-support"
+          class="emergency-link"
+        >
+          Emergency Blood Support
+          <i class="bi bi-arrow-right"></i>
+        </a>
+
+      </div>
+
+    </aside>
+
+  </main>
+
+</div>

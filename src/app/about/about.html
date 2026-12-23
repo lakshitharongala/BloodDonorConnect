@@ -1,0 +1,392 @@
+<div class="about-page">
+
+  <!-- Header -->
+  <header class="page-header">
+
+    <a routerLink="/" class="brand">
+      <i class="bi bi-droplet-fill"></i>
+      <span>Blood Donor Connect</span>
+    </a>
+
+    <a routerLink="/" class="back-home">
+      <i class="bi bi-arrow-left"></i>
+      Back to Home
+    </a>
+
+  </header>
+
+  <!-- Hero Section -->
+  <section class="about-hero">
+
+    <div class="hero-decoration hero-decoration-left"></div>
+    <div class="hero-decoration hero-decoration-right"></div>
+
+    <div class="hero-content">
+
+      <div class="hero-heart">
+
+        <svg viewBox="0 0 160 90" aria-hidden="true">
+
+          <path
+            d="M80 79 C65 67 20 40 31 19 C43 -2 70 5 80 23 C90 5 117 -2 129 19 C140 40 95 67 80 79Z"
+            fill="rgba(255,255,255,0.14)"
+            stroke="white"
+            stroke-width="2.5"
+          />
+
+          <path
+            d="M7 45 H48 L60 29 L73 61 L89 19 L101 45 H153"
+            fill="none"
+            stroke="white"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+
+        </svg>
+
+      </div>
+
+      <span class="hero-label">
+        OUR STORY · OUR PURPOSE
+      </span>
+
+      <h1>Connecting Hearts. Saving Lives.</h1>
+
+      <p>
+        One platform. One purpose.
+        A healthier, more connected community.
+      </p>
+
+    </div>
+
+  </section>
+
+  <main class="about-container">
+
+    <!-- Who We Are -->
+    <section class="story-section">
+
+      <div class="story-content">
+
+        <span class="section-label">
+          ABOUT OUR PLATFORM
+        </span>
+
+        <h2>Who We Are</h2>
+
+        <p>
+          Blood Donor Connect bridges the gap between
+          willing blood donors and people in need through
+          a simple, accessible digital platform.
+        </p>
+
+        <p>
+          We believe finding a potential blood donor
+          should be easier, especially during difficult times.
+        </p>
+
+        <p>
+          Our platform helps individuals search for available
+          donors, send blood requests and connect with donors
+          while respecting their privacy and personal choices.
+        </p>
+
+      </div>
+
+      <div class="story-illustration">
+
+        <svg viewBox="0 0 220 220" aria-hidden="true">
+
+          <circle
+            cx="110"
+            cy="110"
+            r="100"
+            fill="#fff0f2"
+          />
+
+          <circle
+            cx="110"
+            cy="110"
+            r="80"
+            fill="#ffe2e7"
+          />
+
+          <path
+            d="M110 35 C90 67 57 101 57 137 A53 53 0 0 0 163 137 C163 101 130 67 110 35Z"
+            fill="#df3048"
+          />
+
+          <path
+            d="M78 132 C73 150 83 165 96 170"
+            stroke="white"
+            stroke-width="6"
+            fill="none"
+            stroke-linecap="round"
+            opacity="0.7"
+          />
+
+          <path
+            d="M110 151 C82 133 87 112 110 125 C133 112 138 133 110 151Z"
+            fill="white"
+          />
+
+        </svg>
+
+      </div>
+
+    </section>
+
+    <!-- Mission and Vision -->
+    <section class="mission-vision-grid">
+
+      <article class="purpose-card">
+
+        <div class="purpose-icon">
+          <i class="bi bi-bullseye"></i>
+        </div>
+
+        <h2>Our Mission</h2>
+
+        <p>
+          Make blood donor connections simpler,
+          faster and more accessible through technology
+          and community participation.
+        </p>
+
+      </article>
+
+      <article class="purpose-card">
+
+        <div class="purpose-icon">
+          <i class="bi bi-eye-fill"></i>
+        </div>
+
+        <h2>Our Vision</h2>
+
+        <p>
+          Build a compassionate, connected and responsible
+          blood donation community where people can
+          support one another in times of need.
+        </p>
+
+      </article>
+
+    </section>
+
+    <!-- Why Blood Donor Connect -->
+    <section class="features-section">
+
+      <div class="section-heading">
+
+        <span class="section-label">
+          WHAT MAKES US DIFFERENT
+        </span>
+
+        <h2>Why Blood Donor Connect?</h2>
+
+        <p>Technology with a meaningful purpose.</p>
+
+      </div>
+
+      <div class="features-grid">
+
+        @for (feature of features; track feature.title) {
+
+          <article class="feature-card">
+
+            <div class="feature-icon">
+              <i [class]="feature.icon"></i>
+            </div>
+
+            <div class="feature-content">
+
+              <h3>{{ feature.title }}</h3>
+
+              <p>{{ feature.description }}</p>
+
+            </div>
+
+          </article>
+
+        }
+
+      </div>
+
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works-section">
+
+      <div class="section-heading">
+
+        <span class="section-label">
+          SIMPLE AND ACCESSIBLE
+        </span>
+
+        <h2>How It Works</h2>
+
+        <p>
+          Four simple steps to connect with potential
+          blood donors.
+        </p>
+
+      </div>
+
+      <div class="steps-grid">
+
+        @for (step of steps; track step.number; let last = $last) {
+
+          <article class="step-card">
+
+            <div class="step-icon-wrapper">
+
+              <span class="step-number">
+                {{ step.number }}
+              </span>
+
+              <div class="step-icon">
+                <i [class]="step.icon"></i>
+              </div>
+
+            </div>
+
+            <h3>{{ step.title }}</h3>
+
+            <p>{{ step.description }}</p>
+
+            @if (!last) {
+
+              <div class="step-arrow" aria-hidden="true">
+                <i class="bi bi-chevron-right"></i>
+              </div>
+
+            }
+
+          </article>
+
+        }
+
+      </div>
+
+    </section>
+
+    <!-- Core Values -->
+    <section class="values-section">
+
+      <div class="section-heading">
+
+        <span class="section-label">
+          WHAT WE BELIEVE IN
+        </span>
+
+        <h2>Our Core Values</h2>
+
+        <p>
+          The principles behind Blood Donor Connect.
+        </p>
+
+      </div>
+
+      <div class="values-grid">
+
+        @for (value of coreValues; track value.title) {
+
+          <article class="value-card">
+
+            <div class="value-icon">
+              <i [class]="value.icon"></i>
+            </div>
+
+            <h3>{{ value.title }}</h3>
+
+            <p>{{ value.description }}</p>
+
+          </article>
+
+        }
+
+      </div>
+
+    </section>
+
+    <!-- Our Commitment -->
+    <section class="commitment-section">
+
+      <div class="commitment-icon">
+        <i class="bi bi-heart-pulse-fill"></i>
+      </div>
+
+      <span class="section-label">
+        OUR PROMISE
+      </span>
+
+      <h2>Our Commitment</h2>
+
+      <p>
+        We are committed to making blood donor connections
+        easier while respecting user privacy, safety and
+        individual choices.
+      </p>
+
+      <p>
+        We encourage responsible participation,
+        accurate information and respectful communication
+        within our blood donation community.
+      </p>
+
+    </section>
+
+    <!-- Important Information -->
+    <section class="disclaimer-section">
+
+      <div class="disclaimer-icon">
+        <i class="bi bi-info-circle-fill"></i>
+      </div>
+
+      <div class="disclaimer-content">
+
+        <h3>Important Information</h3>
+
+        <p>
+          Blood Donor Connect is a donor connection platform,
+          not a medical service or blood bank.
+          Blood availability, donor eligibility and response
+          times are not guaranteed.
+        </p>
+
+        <p>
+          Blood donation eligibility and compatibility must
+          be confirmed by qualified healthcare professionals.
+          During emergencies, contact your treating hospital
+          for immediate assistance.
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- Final Banner -->
+    <section class="about-banner">
+
+      <div class="banner-decoration"></div>
+
+      <div class="banner-content">
+
+        <div class="banner-icon">
+          <i class="bi bi-hearts"></i>
+        </div>
+
+        <h2>Together, We Make a Difference.</h2>
+
+        <p>Every Drop Matters. Every Life Counts.</p>
+
+        <div class="banner-underline"></div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>

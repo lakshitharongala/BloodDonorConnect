@@ -1,0 +1,397 @@
+
+/* GENERAL */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #171b2b;
+}
+
+.main-navbar {
+  background: #ffffff;
+  min-height: 92px;
+  padding: 10px 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.brand-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #171b2b;
+}
+
+.brand-area:hover {
+  color: #171b2b;
+}
+
+.brand-icon {
+  color: #dc151d;
+  font-size: 57px;
+}
+
+.brand-area strong {
+  display: block;
+  font-size: 27px;
+  line-height: 1.2;
+}
+
+.brand-red {
+  color: #dc151d;
+}
+
+.brand-area small {
+  display: block;
+  font-size: 16px;
+  color: #252525;
+  margin-top: 3px;
+}
+
+.navbar-nav {
+  align-items: center;
+  gap: 7px;
+}
+
+.nav-link {
+  color: #171b2b;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 12px 16px !important;
+  border-radius: 12px;
+}
+
+.nav-link:hover {
+  color: #dc151d;
+}
+
+.nav-link.active {
+  color: #ffffff;
+  background: #dc151d;
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.login-btn,
+.register-btn {
+  padding: 12px 24px;
+  border-radius: 14px;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.login-btn {
+  color: #dc151d;
+  border: 1.5px solid #dc151d;
+  background: white;
+}
+
+.register-btn {
+  color: white;
+  background: #dc151d;
+  border: 1.5px solid #dc151d;
+}
+
+.register-btn:hover,
+.find-btn:hover,
+.join-btn:hover {
+  background: #b80e18;
+  color: white;
+}
+
+
+/* HERO SECTION */
+
+.hero-section {
+  background: linear-gradient(110deg, #fce5e9, #fff4f5);
+  min-height: 455px;
+  overflow: hidden;
+}
+
+.hero-content {
+  padding-top: 55px;
+  padding-bottom: 45px;
+}
+
+.hero-content h1 {
+  font-size: clamp(42px, 4.8vw, 78px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -2px;
+  color: #171b2b;
+  margin-bottom: 18px;
+}
+
+.hero-content h1 span {
+  display: block;
+  color: #d71920;
+}
+
+.hero-content p {
+  font-size: 23px;
+  line-height: 1.5;
+  color: #171b2b;
+  max-width: 590px;
+  margin-bottom: 28px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.find-btn,
+.become-btn {
+  padding: 15px 29px;
+  border-radius: 15px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.find-btn {
+  background: #dc151d;
+  color: white;
+  border: 1px solid #dc151d;
+}
+
+.become-btn {
+  background: transparent;
+  color: #171b2b;
+  border: 1.5px solid #dc151d;
+}
+
+.become-btn i {
+  color: #dc151d;
+  margin-right: 7px;
+}
+
+.hero-image {
+  height: 455px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+
+/* FEATURE CARDS */
+
+.features-section {
+  padding: 27px 0 20px;
+  background: #ffffff;
+}
+
+.feature-card {
+  min-height: 170px;
+  padding: 24px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  position: relative;
+  background: #ffffff;
+  border: 1px solid #f0eeee;
+  border-radius: 17px;
+  box-shadow: 0 3px 9px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+}
+
+.feature-icon {
+  color: #d71920;
+  font-size: 53px;
+  line-height: 1;
+}
+
+.feature-card h5 {
+  font-size: 19px;
+  font-weight: 700;
+  margin: 19px 0 9px;
+  color: #171b2b;
+}
+
+.feature-card p {
+  font-size: 16px;
+  color: #555;
+  line-height: 1.5;
+  margin: 0;
+  padding-right: 8px;
+}
+
+.feature-arrow {
+  position: absolute;
+  right: 17px;
+  bottom: 17px;
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  background: #ffe1e3;
+  color: #dc151d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 20px;
+}
+
+
+/* DONATION BANNER */
+
+.donation-banner {
+  margin: 13px 2.1% 25px;
+  min-height: 142px;
+  padding: 20px 38px;
+  border-radius: 18px;
+  background: linear-gradient(100deg, #fde7eb, #fce5e9);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.banner-art {
+  color: #d71920;
+  font-size: 75px;
+}
+
+.banner-content {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  flex: 1;
+}
+
+.banner-heart {
+  font-size: 36px;
+  color: #dc151d;
+}
+
+.banner-content h3 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #171b2b;
+  margin-bottom: 7px;
+}
+
+.banner-content p {
+  font-size: 19px;
+  color: #252525;
+  margin: 0;
+}
+
+.join-btn {
+  background: #dc151d;
+  color: white;
+  padding: 17px 34px;
+  border-radius: 35px;
+  font-size: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.join-btn i {
+  margin-left: 10px;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 991px) {
+
+  .navbar-nav {
+    align-items: flex-start;
+    margin: 15px 0;
+  }
+
+  .nav-buttons {
+    padding-bottom: 15px;
+  }
+
+  .hero-content {
+    text-align: center;
+  }
+
+  .hero-content p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .hero-image {
+    height: 350px;
+  }
+
+  .donation-banner {
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .banner-content {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 576px) {
+
+  .brand-area strong {
+    font-size: 20px;
+  }
+
+  .brand-area small {
+    font-size: 13px;
+  }
+
+  .brand-icon {
+    font-size: 43px;
+  }
+
+  .hero-content h1 {
+    font-size: 42px;
+  }
+
+  .hero-content p {
+    font-size: 17px;
+  }
+
+  .hero-image {
+    height: 280px;
+  }
+
+  .feature-card {
+    min-height: 145px;
+  }
+
+  .banner-content {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .banner-content h3 {
+    font-size: 22px;
+  }
+
+  .banner-content p {
+    font-size: 15px;
+  }
+
+  .banner-art {
+    font-size: 45px;
+  }
+}

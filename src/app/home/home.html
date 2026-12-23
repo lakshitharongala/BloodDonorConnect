@@ -1,0 +1,434 @@
+<!-- HEADER / NAVIGATION -->
+
+<nav class="navbar navbar-expand-lg main-navbar">
+  <div class="container-fluid px-4 px-lg-5">
+
+    <a class="navbar-brand brand-area" routerLink="/">
+      <i class="bi bi-droplet-fill brand-icon"></i>
+
+      <span>
+        <strong>
+          Blood Donor <span class="brand-red">Connect</span>
+        </strong>
+
+        <small>Donate Blood • Save Lives</small>
+      </span>
+    </a>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#mainNav"
+      aria-controls="mainNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation">
+
+      <span class="navbar-toggler-icon"></span>
+
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+
+      <!-- MODERN NAVIGATION MENU -->
+
+      <ul class="navbar-nav mx-auto modern-nav">
+
+        <!-- HOME -->
+
+        <li class="nav-item">
+
+          <a
+            class="nav-link active"
+            routerLink="/"
+            aria-current="page">
+
+            <i class="bi bi-house-door-fill"></i>
+            <span>Home</span>
+
+          </a>
+
+        </li>
+
+        <!-- BLOOD REQUESTS -->
+
+        <li class="nav-item">
+
+          <a
+            class="nav-link"
+            routerLink="/blood-requests">
+
+            <i class="bi bi-droplet-half"></i>
+            <span>Blood Requests</span>
+
+          </a>
+
+        </li>
+
+        <!-- ABOUT -->
+
+        <li class="nav-item">
+
+          <a
+            class="nav-link"
+            routerLink="/about">
+
+            <i class="bi bi-info-circle"></i>
+            <span>About</span>
+
+          </a>
+
+        </li>
+
+        <!-- CONTACT -->
+
+        <li class="nav-item">
+
+          <a
+            class="nav-link"
+            routerLink="/contact">
+
+            <i class="bi bi-headset"></i>
+            <span>Contact</span>
+
+          </a>
+
+        </li>
+
+      </ul>
+
+
+      <!-- SESSION BASED NAVIGATION BUTTONS -->
+
+      <div class="nav-buttons">
+
+        @if (isCheckingSession) {
+
+          <span class="text-muted">
+            Checking session...
+          </span>
+
+        } @else if (sessionError) {
+
+          <button
+            type="button"
+            class="btn login-btn"
+            (click)="checkLoginStatus()">
+
+            Retry
+
+          </button>
+
+        } @else if (isLoggedIn) {
+
+          <!-- DASHBOARD BUTTON -->
+
+          <button
+            type="button"
+            class="btn register-btn"
+            routerLink="/dashboard"
+            [disabled]="isLoggingOut">
+
+            <i class="bi bi-speedometer2"></i>
+            Dashboard
+
+          </button>
+
+          <!-- LOGOUT BUTTON -->
+
+          <button
+            type="button"
+            class="btn login-btn"
+            (click)="logout()"
+            [disabled]="isLoggingOut">
+
+            {{ isLoggingOut ? 'Logging out...' : 'Logout' }}
+
+          </button>
+
+        } @else {
+
+          <!-- LOGIN BUTTON -->
+
+          <button
+            type="button"
+            class="btn login-btn"
+            routerLink="/login">
+
+            Login
+
+          </button>
+
+          <!-- REGISTER BUTTON -->
+
+          <button
+            type="button"
+            class="btn register-btn"
+            routerLink="/register"
+            [queryParams]="{ mode: 'account' }">
+
+            Register
+
+          </button>
+
+        }
+
+      </div>
+
+    </div>
+
+  </div>
+</nav>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero-section">
+
+  <div class="container-fluid px-4 px-lg-5">
+
+    <div class="row align-items-center">
+
+      <div class="col-lg-6 hero-content">
+
+        <h1>
+          Together We Can
+          <span>Save Lives</span>
+        </h1>
+
+        <p>
+          Connect with voluntary blood donors near you
+          and help those in need.
+        </p>
+
+        <div class="hero-buttons">
+
+          <!-- FIND DONORS BUTTON -->
+
+          <button
+            class="btn find-btn"
+            routerLink="/find-donors">
+
+            <i class="bi bi-search"></i>
+            Find Donors
+
+          </button>
+
+          <!-- BECOME A DONOR BUTTON -->
+
+          <button
+            class="btn become-btn"
+            routerLink="/register"
+            [queryParams]="{ mode: 'donor' }">
+
+            <i class="bi bi-droplet-fill"></i>
+            Become a Donor
+
+          </button>
+
+        </div>
+
+      </div>
+
+      <div class="col-lg-6 hero-image">
+
+        <img
+          src="/blood-donation-hero.webp"
+          alt="Hands holding a blood donation symbol"
+        />
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- FEATURE CARDS -->
+
+<section class="features-section">
+
+  <div class="container-fluid px-4 px-lg-5">
+
+    <div class="row g-3">
+
+      <!-- 1. EMERGENCY BLOOD SUPPORT -->
+
+      <div class="col-lg-3 col-md-6">
+
+        <a
+          class="feature-card"
+          routerLink="/emergency-support">
+
+          <i class="bi bi-heart-pulse-fill feature-icon"></i>
+
+          <div>
+
+            <h5>Emergency Blood Support</h5>
+
+            <p>Access emergency assistance and helplines.</p>
+
+          </div>
+
+          <span class="feature-arrow">
+            <i class="bi bi-arrow-right"></i>
+          </span>
+
+        </a>
+
+      </div>
+
+
+      <!-- 2. FREQUENTLY ASKED QUESTIONS -->
+
+      <div class="col-lg-3 col-md-6">
+
+        <a
+          class="feature-card"
+          routerLink="/faq">
+
+          <i class="bi bi-question-circle-fill feature-icon"></i>
+
+          <div>
+
+            <h5>Frequently Asked Questions</h5>
+
+            <p>Find answers to common questions about our platform.</p>
+
+          </div>
+
+          <span class="feature-arrow">
+            <i class="bi bi-arrow-right"></i>
+          </span>
+
+        </a>
+
+      </div>
+
+
+      <!-- 3. PRIVACY AND SECURITY -->
+
+      <div class="col-lg-3 col-md-6">
+
+        <a
+          class="feature-card"
+          routerLink="/privacy-security">
+
+          <i class="bi bi-shield-fill-check feature-icon"></i>
+
+          <div>
+
+            <h5>Privacy &amp; Security</h5>
+
+            <p>Understand personal data and contact protection.</p>
+
+          </div>
+
+          <span class="feature-arrow">
+            <i class="bi bi-arrow-right"></i>
+          </span>
+
+        </a>
+
+      </div>
+
+
+      <!-- 4. REPORT AN ISSUE -->
+
+      <div class="col-lg-3 col-md-6">
+
+        <a
+          class="feature-card"
+          routerLink="/report-issue">
+
+          <i class="bi bi-flag-fill feature-icon"></i>
+
+          <div>
+
+            <h5>Report an Issue</h5>
+
+            <p>Report fake profiles, misuse or suspicious activity.</p>
+
+          </div>
+
+          <span class="feature-arrow">
+            <i class="bi bi-arrow-right"></i>
+          </span>
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- DONATION AWARENESS BANNER -->
+
+<section class="donation-banner">
+
+  <div class="banner-content">
+
+    <!-- LIFE IN YOUR HANDS SYMBOL -->
+
+    <div class="banner-symbol">
+
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 64 64"
+        width="85"
+        height="85"
+        fill="none"
+        stroke="#dc151d"
+        stroke-width="3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true">
+
+        <!-- HEART -->
+
+        <path
+          d="M35 29C31 26 21 19 21 12C21 4 31 2 35 10C39 2 49 4 49 12C49 19 39 26 35 29Z"
+          fill="#dc151d"
+          stroke="none"
+        />
+
+        <!-- HAND CUFF -->
+
+        <path d="M5 39H12V57H5Z" />
+
+        <!-- HAND -->
+
+        <path
+          d="M12 41L22 34Q25 32 29 34L40 39Q45 43 39 46L28 43"
+        />
+
+        <path
+          d="M12 54L30 59Q34 60 39 56L58 42Q62 36 55 36L43 43"
+        />
+
+      </svg>
+
+    </div>
+
+
+    <!-- AWARENESS MESSAGE -->
+
+    <div class="banner-message">
+
+      <h3>Every Drop. A New Hope.</h3>
+
+      <p>Your donation could be someone's tomorrow.</p>
+
+      <div class="banner-line" aria-hidden="true"></div>
+
+    </div>
+
+  </div>
+
+</section>

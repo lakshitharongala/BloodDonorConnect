@@ -1,0 +1,649 @@
+<div class="contact-page">
+
+  <!-- HEADER -->
+
+  <header class="page-header">
+
+    <a routerLink="/" class="brand">
+
+      <i class="bi bi-droplet-fill brand-icon"></i>
+
+      <div class="brand-text">
+
+        <strong>
+          Blood Donor <span>Connect</span>
+        </strong>
+
+        <small>Donate Blood • Save Lives</small>
+
+      </div>
+
+    </a>
+
+    <a routerLink="/" class="back-home">
+
+      <i class="bi bi-arrow-left"></i>
+      Back to Home
+
+    </a>
+
+  </header>
+
+
+  <main class="contact-container">
+
+    <!-- PAGE INTRODUCTION -->
+
+    <section class="contact-intro">
+
+      <span class="section-label">
+        LET'S CONNECT
+      </span>
+
+      <h1>Every Conversation Matters.</h1>
+
+      <p>
+        Have a question, an idea or something to share?
+        We'd love to hear from you.
+      </p>
+
+    </section>
+
+
+    <!-- MAIN CONTACT SECTION -->
+
+    <section class="contact-layout">
+
+      <!-- LEFT INFORMATION PANEL -->
+
+      <aside class="contact-information">
+
+        <div class="panel-decoration decoration-one"></div>
+
+        <div class="panel-decoration decoration-two"></div>
+
+        <div class="information-content">
+
+          <!-- CONVERSATION ILLUSTRATION -->
+
+          <div class="contact-illustration">
+
+            <svg
+              viewBox="0 0 240 210"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true">
+
+              <circle
+                cx="120"
+                cy="100"
+                r="95"
+                fill="white"
+                opacity="0.07"
+              />
+
+              <circle
+                cx="120"
+                cy="100"
+                r="75"
+                fill="white"
+                opacity="0.09"
+              />
+
+              <rect
+                x="25"
+                y="30"
+                width="165"
+                height="110"
+                rx="22"
+                fill="white"
+              />
+
+              <path
+                d="M48 132 V166 L87 132"
+                fill="white"
+              />
+
+              <path
+                d="M107 72
+                   C82 38 49 75 76 98
+                   L107 124
+                   L138 98
+                   C165 75 132 38 107 72Z"
+                fill="#dc2638"
+              />
+
+              <path
+                d="M65 91 H89 L99 73 L112 106 L124 88 H150"
+                fill="none"
+                stroke="white"
+                stroke-width="3.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+
+              <rect
+                x="150"
+                y="126"
+                width="80"
+                height="53"
+                rx="15"
+                fill="#ffbac5"
+              />
+
+              <path
+                d="M191 172 L211 195 V172"
+                fill="#ffbac5"
+              />
+
+              <circle cx="169" cy="152" r="4" fill="#b91c30"/>
+              <circle cx="190" cy="152" r="4" fill="#b91c30"/>
+              <circle cx="211" cy="152" r="4" fill="#b91c30"/>
+
+            </svg>
+
+          </div>
+
+
+          <h2>We're here for you.</h2>
+
+          <p class="information-description">
+
+            Your voice helps us build a better
+            blood donation community.
+
+          </p>
+
+
+          <div class="information-divider"></div>
+
+
+          <!-- ENQUIRY INFORMATION -->
+
+          <div class="information-list">
+
+            @for (category of categories; track category.title) {
+
+              <div class="information-item">
+
+                <div class="information-icon">
+
+                  <i [class]="category.icon"></i>
+
+                </div>
+
+                <div class="information-text">
+
+                  <h3>{{ category.title }}</h3>
+
+                  <p>{{ category.description }}</p>
+
+                </div>
+
+              </div>
+
+            }
+
+          </div>
+
+
+          <div class="information-footer">
+
+            <div class="information-divider"></div>
+
+            <p>Connecting people. Creating hope.</p>
+
+          </div>
+
+        </div>
+
+      </aside>
+
+
+      <!-- RIGHT CONTACT FORM -->
+
+      <section class="contact-form-panel">
+
+        <div class="form-heading">
+
+          <h2>Start a Conversation</h2>
+
+          <p>
+            Fill in the details below to get in touch.
+          </p>
+
+        </div>
+
+
+        <form
+          #messageForm="ngForm"
+          (ngSubmit)="submitMessage(messageForm)"
+          novalidate>
+
+
+          <!-- SUCCESS MESSAGE -->
+
+          @if (successMessage) {
+
+            <div
+              class="form-alert success-alert"
+              role="status">
+
+              <i class="bi bi-check-circle-fill"></i>
+
+              <span>{{ successMessage }}</span>
+
+            </div>
+
+          }
+
+
+          <!-- ERROR MESSAGE -->
+
+          @if (errorMessage) {
+
+            <div
+              class="form-alert error-alert"
+              role="alert">
+
+              <i class="bi bi-exclamation-circle-fill"></i>
+
+              <span>{{ errorMessage }}</span>
+
+            </div>
+
+          }
+
+
+          <fieldset [disabled]="isSubmitting">
+
+
+            <!-- ENQUIRY CATEGORY -->
+
+            <div class="form-group">
+
+              <div
+                class="form-label"
+                id="category-label">
+
+                What would you like to talk about?
+
+              </div>
+
+              <div
+                class="category-grid"
+                role="group"
+                aria-labelledby="category-label">
+
+                @for (category of categories; track category.title) {
+
+                  <button
+                    type="button"
+                    class="category-card"
+                    [class.selected]="contactForm.category === category.title"
+                    [attr.aria-pressed]="contactForm.category === category.title"
+                    (click)="selectCategory(category.title)">
+
+                    <div class="category-icon">
+
+                      <i [class]="category.icon"></i>
+
+                    </div>
+
+                    <span>{{ category.title }}</span>
+
+                    @if (contactForm.category === category.title) {
+
+                      <i
+                        class="bi bi-check-circle-fill selected-icon"
+                        aria-hidden="true">
+                      </i>
+
+                    }
+
+                  </button>
+
+                }
+
+              </div>
+
+            </div>
+
+
+            <!-- FULL NAME -->
+
+            <div class="form-group">
+
+              <label for="fullName" class="form-label">
+
+                Full Name <span class="required">*</span>
+
+              </label>
+
+              <div
+                class="input-wrapper"
+                [class.invalid-input]="fullName.invalid && fullName.touched">
+
+                <i class="bi bi-person"></i>
+
+                <input
+                  type="text"
+                  id="fullName"
+                  name="fullName"
+                  placeholder="Enter your full name"
+                  autocomplete="name"
+                  maxlength="100"
+                  required
+                  [(ngModel)]="contactForm.fullName"
+                  #fullName="ngModel"
+                />
+
+              </div>
+
+              @if (fullName.invalid && fullName.touched) {
+
+                <small class="validation-error">
+
+                  Please enter your full name.
+
+                </small>
+
+              }
+
+            </div>
+
+
+            <!-- EMAIL ADDRESS -->
+
+            <div class="form-group">
+
+              <label for="email" class="form-label">
+
+                Email Address <span class="required">*</span>
+
+              </label>
+
+              <div
+                class="input-wrapper"
+                [class.invalid-input]="email.invalid && email.touched">
+
+                <i class="bi bi-envelope"></i>
+
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="Enter your email address"
+                  autocomplete="email"
+                  maxlength="150"
+                  required
+                  email
+                  [(ngModel)]="contactForm.email"
+                  #email="ngModel"
+                />
+
+              </div>
+
+              @if (email.invalid && email.touched) {
+
+                <small class="validation-error">
+
+                  Please enter a valid email address.
+
+                </small>
+
+              }
+
+            </div>
+
+
+            <!-- MESSAGE -->
+
+            <div class="form-group">
+
+              <label for="message" class="form-label">
+
+                Your Message <span class="required">*</span>
+
+              </label>
+
+              <div
+                class="textarea-wrapper"
+                [class.invalid-input]="message.invalid && message.touched">
+
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="6"
+                  maxlength="2000"
+                  placeholder="Tell us what's on your mind..."
+                  required
+                  [(ngModel)]="contactForm.message"
+                  #message="ngModel">
+                </textarea>
+
+                <div class="character-count">
+
+                  {{ contactForm.message.length }} / 2000
+
+                </div>
+
+              </div>
+
+              @if (message.invalid && message.touched) {
+
+                <small class="validation-error">
+
+                  Please enter your message.
+
+                </small>
+
+              }
+
+            </div>
+
+
+            <!-- PRIVACY NOTE -->
+
+            <div class="privacy-note">
+
+              <i class="bi bi-shield-check"></i>
+
+              <p>
+
+                Please avoid sharing sensitive personal
+                or medical information.
+
+              </p>
+
+            </div>
+
+
+            <!-- SEND MESSAGE BUTTON -->
+
+            <button
+              type="submit"
+              class="send-message-btn"
+              [disabled]="isSubmitting">
+
+              @if (isSubmitting) {
+
+                <span
+                  class="spinner-border spinner-border-sm"
+                  aria-hidden="true">
+                </span>
+
+                Sending Message...
+
+              } @else {
+
+                <i class="bi bi-send-fill"></i>
+
+                Send Message
+
+              }
+
+            </button>
+
+          </fieldset>
+
+        </form>
+
+      </section>
+
+    </section>
+
+
+    <!-- ADDITIONAL SUPPORT CARDS -->
+
+    <section class="support-grid">
+
+      <!-- FAQ -->
+
+      <article class="support-card">
+
+        <div class="support-icon">
+
+          <i class="bi bi-question-circle-fill"></i>
+
+        </div>
+
+        <h3>Looking for Answers?</h3>
+
+        <p>
+
+          Find answers to common questions
+          about Blood Donor Connect.
+
+        </p>
+
+        <a routerLink="/faq" class="support-link">
+
+          Explore FAQ
+
+          <i class="bi bi-arrow-right"></i>
+
+        </a>
+
+      </article>
+
+
+      <!-- EMERGENCY BLOOD SUPPORT -->
+
+      <article class="support-card">
+
+        <div class="support-icon">
+
+          <i class="bi bi-heart-pulse-fill"></i>
+
+        </div>
+
+        <h3>Need Blood Support?</h3>
+
+        <p>
+
+          Access blood donation support
+          organizations.
+
+        </p>
+
+        <a
+          routerLink="/emergency-support"
+          class="support-link">
+
+          Emergency Support
+
+          <i class="bi bi-arrow-right"></i>
+
+        </a>
+
+      </article>
+
+    </section>
+
+
+    <!-- IMPORTANT INFORMATION -->
+
+    <section class="important-information">
+
+      <div class="important-icon">
+
+        <i class="bi bi-info-circle-fill"></i>
+
+      </div>
+
+      <div>
+
+        <h3>Important Information</h3>
+
+        <p>
+
+          This contact form is not an emergency service.
+          For urgent medical assistance, contact your
+          treating hospital.
+
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- FINAL BANNER -->
+
+    <section class="contact-banner">
+
+      <div class="banner-symbol">
+
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 64 64"
+          width="75"
+          height="75"
+          fill="none"
+          stroke="#dc2638"
+          stroke-width="2.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true">
+
+          <!-- HEART -->
+
+          <path
+            d="M35 29C31 26 21 19 21 12C21 4 31 2 35 10C39 2 49 4 49 12C49 19 39 26 35 29Z"
+            fill="#dc2638"
+            stroke="none"
+          />
+
+          <!-- HAND CUFF -->
+
+          <path d="M5 39H12V57H5Z"/>
+
+          <!-- HAND -->
+
+          <path
+            d="M12 41L22 34Q25 32 29 34L40 39Q45 43 39 46L28 43"
+          />
+
+          <path
+            d="M12 54L30 59Q34 60 39 56L58 42Q62 36 55 36L43 43"
+          />
+
+        </svg>
+
+      </div>
+
+      <h2>Better Together.</h2>
+
+      <p>
+
+        Every suggestion can make a meaningful difference.
+
+      </p>
+
+      <div class="banner-line"></div>
+
+    </section>
+
+  </main>
+
+</div>

@@ -1,0 +1,536 @@
+<div class="blood-requests-page">
+
+  <header class="page-header">
+    <div class="brand">
+      <i class="bi bi-droplet-fill"></i>
+      <span>Blood Donor Connect</span>
+    </div>
+
+    <button
+      class="back-btn"
+      (click)="goToHome()"
+      [disabled]="isProcessing">
+      <i class="bi bi-arrow-left"></i>
+      Back to Home
+    </button>
+  </header>
+
+  <section class="requests-hero">
+    <h1>Blood Requests</h1>
+    <p>Manage your received and sent blood requests in one place.</p>
+  </section>
+
+  <main class="requests-container">
+
+    @if (isLoading) {
+      <div class="loading-state">
+        <div class="spinner-border text-danger"></div>
+        <p>Loading blood requests...</p>
+      </div>
+    }
+
+    @else if (errorMessage) {
+      <div class="alert alert-danger">
+        {{ errorMessage }}
+
+        <button
+          class="btn btn-outline-danger ms-3"
+          (click)="loadProfile()">
+          Retry
+        </button>
+      </div>
+    }
+
+    @else if (donor) {
+
+      <!-- Request Tabs -->
+
+      <div class="request-tabs">
+
+        <button
+          class="tab-btn"
+          [class.active]="activeTab === 'received'"
+          [disabled]="isProcessing"
+          (click)="selectTab('received')">
+
+          <i class="bi bi-inbox"></i>
+          Received Requests
+          <span class="tab-count">
+            {{ receivedRequests.length }}
+          </span>
+
+        </button>
+
+        <button
+          class="tab-btn"
+          [class.active]="activeTab === 'sent'"
+          [disabled]="isProcessing"
+          (click)="selectTab('sent')">
+
+          <i class="bi bi-send"></i>
+          Sent Requests
+          <span class="tab-count">
+            {{ sentRequests.length }}
+          </span>
+
+        </button>
+
+      </div>
+
+      <!-- Summary Cards -->
+
+      <div class="summary-grid">
+
+        <div class="summary-card total">
+          <i class="bi bi-clipboard2-pulse"></i>
+          <h2>{{ totalRequestsCount }}</h2>
+          <p>Total Requests</p>
+        </div>
+
+        <div class="summary-card pending">
+          <i class="bi bi-clock-history"></i>
+          <h2>{{ pendingCount }}</h2>
+          <p>Pending</p>
+        </div>
+
+        <div class="summary-card accepted">
+          <i class="bi bi-check-circle"></i>
+          <h2>{{ acceptedCount }}</h2>
+          <p>Accepted</p>
+        </div>
+
+        <div class="summary-card rejected">
+          <i class="bi bi-x-circle"></i>
+          <h2>{{ rejectedCount }}</h2>
+          <p>Rejected</p>
+        </div>
+
+      </div>
+
+      @if (successMessage) {
+        <div class="alert alert-success">
+          {{ successMessage }}
+        </div>
+      }
+
+      <!-- Received Requests -->
+
+      @if (activeTab === 'received') {
+
+        <section class="requests-section">
+
+          <div class="section-header">
+
+            <div>
+              <h2>Received Requests</h2>
+              <p>Blood requests received from other users.</p>
+            </div>
+
+            <button
+              class="refresh-btn"
+              (click)="refreshRequests()"
+              [disabled]="isLoadingRequests || isProcessing">
+
+              <i class="bi bi-arrow-clockwise"></i>
+              Refresh
+
+            </button>
+
+          </div>
+
+          @if (requestErrorMessage) {
+            <div class="alert alert-danger">
+              {{ requestErrorMessage }}
+            </div>
+          }
+
+          @if (requestActionError) {
+            <div class="alert alert-danger">
+              {{ requestActionError }}
+            </div>
+          }
+
+          @if (contactPermissionError) {
+            <div class="alert alert-danger">
+              {{ contactPermissionError }}
+            </div>
+          }
+
+          @if (isLoadingRequests) {
+
+            <div class="loading-state">
+              <div class="spinner-border text-danger"></div>
+              <p>Loading received requests...</p>
+            </div>
+
+          }
+
+          @else if (!requestErrorMessage &&
+                    receivedRequests.length === 0) {
+
+            <div class="empty-state">
+              <i class="bi bi-inbox"></i>
+              <h3>No Received Requests</h3>
+              <p>New blood requests will appear here.</p>
+            </div>
+
+          }
+
+          @else {
+
+            <div class="request-grid">
+
+              @for (request of receivedRequests;
+                    track request.requestId) {
+
+                <article class="request-card">
+
+                  <div class="request-card-header">
+
+                    <div class="blood-group">
+                      {{ request.bloodGroup }}
+                    </div>
+
+                    <div class="request-title">
+                      <h3>Blood Request #{{ request.requestId }}</h3>
+                      <p>{{ request.hospitalName }}</p>
+                    </div>
+
+                    <span
+                      class="status-badge"
+                      [class.pending]="request.status === 'Pending'"
+                      [class.accepted]="request.status === 'Accepted'"
+                      [class.rejected]="request.status === 'Rejected'">
+
+                      {{ request.status }}
+
+                    </span>
+
+                  </div>
+
+                  <div class="request-details">
+
+                    <p>
+                      <i class="bi bi-geo-alt"></i>
+                      <strong>City:</strong>
+                      {{ request.city }}
+                    </p>
+
+                    <p>
+                      <i class="bi bi-droplet"></i>
+                      <strong>Units Required:</strong>
+                      {{ request.unitsRequired }}
+                    </p>
+
+                    <p>
+                      <i class="bi bi-calendar-event"></i>
+                      <strong>Required Date:</strong>
+                      {{ request.requiredDate }}
+                    </p>
+
+                  </div>
+
+                  @if (request.message) {
+                    <div class="request-message">
+                      <strong>Message</strong>
+                      <p>{{ request.message }}</p>
+                    </div>
+                  }
+
+                  @if (request.status === 'Pending') {
+
+                    <div class="request-actions">
+
+                      <button
+                        class="accept-btn"
+                        (click)="respondToRequest(request, 'Accepted')"
+                        [disabled]="isProcessing ||
+                                    isLoadingRequests ||
+                                    !!requestActionError">
+
+                        @if (respondingRequestId === request.requestId &&
+                             respondingStatus === 'Accepted') {
+
+                          Accepting...
+
+                        } @else {
+
+                          <i class="bi bi-check-circle"></i>
+                          Accept & Share
+
+                        }
+
+                      </button>
+
+                      <button
+                        class="reject-btn"
+                        (click)="respondToRequest(request, 'Rejected')"
+                        [disabled]="isProcessing ||
+                                    isLoadingRequests ||
+                                    !!requestActionError">
+
+                        @if (respondingRequestId === request.requestId &&
+                             respondingStatus === 'Rejected') {
+
+                          Rejecting...
+
+                        } @else {
+
+                          <i class="bi bi-x-circle"></i>
+                          Reject
+
+                        }
+
+                      </button>
+
+                    </div>
+
+                  }
+
+                  @if (request.status === 'Accepted') {
+
+                    <div class="contact-permission">
+
+                      <div>
+                        <h4>Contact Sharing</h4>
+
+                        <p>
+                          Allow this requester to access your phone number.
+                        </p>
+                      </div>
+
+                      <div class="form-check form-switch">
+
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          [attr.aria-label]="'Contact sharing for request ' + request.requestId"
+                          [checked]="request.shareContact"
+                          [disabled]="isProcessing ||
+                                      isLoadingRequests ||
+                                      !!requestActionError ||
+                                      !!contactPermissionError"
+                          (change)="toggleRequestContactPermission(request, $event)">
+
+                      </div>
+
+                    </div>
+
+                    @if (updatingPermissionRequestId === request.requestId) {
+                      <p class="permission-status">
+                        Updating contact permission...
+                      </p>
+                    }
+
+                  }
+
+                </article>
+
+              }
+
+            </div>
+
+          }
+
+        </section>
+
+      }
+
+      <!-- Sent Requests -->
+
+      @if (activeTab === 'sent') {
+
+        <section class="requests-section">
+
+          <div class="section-header">
+
+            <div>
+              <h2>Sent Requests</h2>
+              <p>Track the blood requests you have sent to donors.</p>
+            </div>
+
+            <button
+              class="refresh-btn"
+              (click)="refreshSentRequests()"
+              [disabled]="isLoadingSentRequests || isProcessing">
+
+              <i class="bi bi-arrow-clockwise"></i>
+              Refresh
+
+            </button>
+
+          </div>
+
+          @if (sentRequestErrorMessage) {
+            <div class="alert alert-danger">
+              {{ sentRequestErrorMessage }}
+            </div>
+          }
+
+          @if (acceptedContactError) {
+            <div class="alert alert-danger">
+              {{ acceptedContactError }}
+            </div>
+          }
+
+          @if (isLoadingSentRequests) {
+
+            <div class="loading-state">
+              <div class="spinner-border text-danger"></div>
+              <p>Loading sent requests...</p>
+            </div>
+
+          }
+
+          @else if (!sentRequestErrorMessage &&
+                    sentRequests.length === 0) {
+
+            <div class="empty-state">
+
+              <i class="bi bi-send"></i>
+              <h3>No Sent Requests</h3>
+              <p>Find a blood donor and send a request.</p>
+
+              <button
+                class="find-donors-btn"
+                (click)="goToFindDonors()"
+                [disabled]="isProcessing">
+
+                Find Donors
+
+              </button>
+
+            </div>
+
+          }
+
+          @else {
+
+            <div class="request-grid">
+
+              @for (request of sentRequests;
+                    track request.requestId) {
+
+                <article class="request-card">
+
+                  <div class="request-card-header">
+
+                    <div class="blood-group">
+                      {{ request.bloodGroup }}
+                    </div>
+
+                    <div class="request-title">
+                      <h3>Blood Request #{{ request.requestId }}</h3>
+                      <p>{{ request.hospitalName }}</p>
+                    </div>
+
+                    <span
+                      class="status-badge"
+                      [class.pending]="request.status === 'Pending'"
+                      [class.accepted]="request.status === 'Accepted'"
+                      [class.rejected]="request.status === 'Rejected'">
+
+                      {{ request.status }}
+
+                    </span>
+
+                  </div>
+
+                  <div class="request-details">
+
+                    <p>
+                      <i class="bi bi-geo-alt"></i>
+                      <strong>City:</strong>
+                      {{ request.city }}
+                    </p>
+
+                    <p>
+                      <i class="bi bi-droplet"></i>
+                      <strong>Units Required:</strong>
+                      {{ request.unitsRequired }}
+                    </p>
+
+                    <p>
+                      <i class="bi bi-calendar-event"></i>
+                      <strong>Required Date:</strong>
+                      {{ request.requiredDate }}
+                    </p>
+
+                  </div>
+
+                  @if (request.message) {
+                    <div class="request-message">
+                      <strong>Message</strong>
+                      <p>{{ request.message }}</p>
+                    </div>
+                  }
+
+                  @if (request.status === 'Pending') {
+
+                    <div class="request-info pending-info">
+                      <i class="bi bi-clock"></i>
+                      Waiting for donor response.
+                    </div>
+
+                  }
+
+                  @if (request.status === 'Rejected') {
+
+                    <div class="request-info rejected-info">
+                      <i class="bi bi-info-circle"></i>
+                      This request was declined by the donor.
+                    </div>
+
+                  }
+
+                  @if (request.status === 'Accepted') {
+
+                    @if (request.shareContact) {
+
+                      <button
+                        class="contact-btn"
+                        (click)="contactAcceptedDonor(request)"
+                        [disabled]="isProcessing ||
+                                    isLoadingSentRequests">
+
+                        @if (contactingRequestId === request.requestId) {
+
+                          Connecting...
+
+                        } @else {
+
+                          <i class="bi bi-telephone-fill"></i>
+                          Contact Donor
+
+                        }
+
+                      </button>
+
+                    } @else {
+
+                      <div class="request-info">
+                        <i class="bi bi-shield-lock"></i>
+                        Donor contact sharing is disabled.
+                      </div>
+
+                    }
+
+                  }
+
+                </article>
+
+              }
+
+            </div>
+
+          }
+
+        </section>
+
+      }
+
+    }
+
+  </main>
+
+</div>

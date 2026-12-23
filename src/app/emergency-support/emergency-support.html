@@ -1,0 +1,458 @@
+<div class="emergency-support-page">
+
+  <!-- Page Header -->
+
+  <header class="page-header">
+
+    <a class="brand-area" routerLink="/">
+
+      <i class="bi bi-droplet-fill brand-icon"></i>
+
+      <div>
+        <h2>Blood Donor <span>Connect</span></h2>
+        <p>Donate Blood • Save Lives</p>
+      </div>
+
+    </a>
+
+    <button class="back-btn" routerLink="/">
+      <i class="bi bi-arrow-left"></i>
+      Back to Home
+    </button>
+
+  </header>
+
+
+  <!-- Hero Section -->
+
+  <section class="support-hero">
+
+    <div class="hero-icon">
+      <i class="bi bi-heart-pulse-fill"></i>
+    </div>
+
+    <h1>Emergency Blood Support</h1>
+
+    <p>
+      Connect with voluntary blood donor organizations
+      and support networks when you need assistance.
+    </p>
+
+  </section>
+
+
+  <main class="support-container">
+
+    <!-- Loading State -->
+
+    @if (isLoading) {
+
+      <div class="loading-state" role="status">
+
+        <div class="spinner-border text-danger"></div>
+
+        <h3>Loading Blood Support Organizations...</h3>
+
+        <p>Please wait while we retrieve the information.</p>
+
+      </div>
+
+    }
+
+
+    <!-- Error State -->
+
+    @if (errorMessage) {
+
+      <div class="error-message" role="alert">
+
+        <i class="bi bi-exclamation-circle-fill"></i>
+
+        <span>{{ errorMessage }}</span>
+
+        <button
+          class="retry-btn"
+          (click)="loadOrganizations()">
+
+          <i class="bi bi-arrow-clockwise"></i>
+          Retry
+
+        </button>
+
+      </div>
+
+    }
+
+
+    <!-- Organization Directory -->
+
+    @if (!isLoading && !errorMessage) {
+
+
+      <!-- Nationwide Blood Support -->
+
+      @if (nationalOrganizations.length > 0) {
+
+        <section class="national-section">
+
+          <div class="section-heading">
+
+            <h2>
+              <i class="bi bi-globe"></i>
+              Nationwide Blood Support
+            </h2>
+
+            <p>
+              Access voluntary blood donor networks
+              across India.
+            </p>
+
+          </div>
+
+
+          <div class="organization-grid">
+
+            @for (
+              organization of nationalOrganizations;
+              track organization.organizationId
+            ) {
+
+              <div class="organization-card national-card">
+
+                <div class="organization-header">
+
+                  <div class="organization-icon">
+
+                    <i class="bi bi-heart-pulse-fill"></i>
+
+                  </div>
+
+                  <div class="organization-title">
+
+                    <h3>
+                      {{ organization.organizationName }}
+                    </h3>
+
+                    <p>
+
+                      <i class="bi bi-globe"></i>
+
+                      {{ getCoverageLabel(organization) }}
+
+                    </p>
+
+                  </div>
+
+                </div>
+
+
+                <!-- Description -->
+
+                <div class="organization-description">
+
+                  <p>{{ organization.description }}</p>
+
+                </div>
+
+
+                <!-- Contact Number -->
+
+                @if (organization.phone) {
+
+                  <div class="organization-contact">
+
+                    <i class="bi bi-telephone-fill"></i>
+
+                    <span>{{ organization.phone }}</span>
+
+                  </div>
+
+                }
+
+
+                <!-- Action Buttons -->
+
+                <div class="organization-actions">
+
+                  @if (
+                    getContactLink(organization);
+                    as contactLink
+                  ) {
+
+                    <a
+                      class="contact-btn"
+                      [href]="contactLink">
+
+                      <i class="bi bi-telephone-fill"></i>
+
+                      Contact
+
+                    </a>
+
+                  }
+
+
+                  @if (
+                    getWebsiteLink(organization.website);
+                    as websiteLink
+                  ) {
+
+                    <a
+                      class="website-btn"
+                      [href]="websiteLink"
+                      target="_blank"
+                      rel="noopener noreferrer">
+
+                      <i class="bi bi-globe"></i>
+
+                      Visit Website
+
+                    </a>
+
+                  }
+
+                </div>
+
+              </div>
+
+            }
+
+          </div>
+
+        </section>
+
+      }
+
+
+      <!-- Regional Blood Support -->
+
+      @if (regionalOrganizations.length > 0) {
+
+        <section class="regional-section">
+
+          <div class="section-heading">
+
+            <h2>
+
+              <i class="bi bi-geo-alt-fill"></i>
+
+              Regional Blood Support
+
+            </h2>
+
+            <p>
+
+              Connect with blood support organizations
+              serving Andhra Pradesh and Telangana.
+
+            </p>
+
+          </div>
+
+
+          <div class="organization-grid">
+
+            @for (
+              organization of regionalOrganizations;
+              track organization.organizationId
+            ) {
+
+              <div class="organization-card regional-card">
+
+                <div class="organization-header">
+
+                  <div class="organization-icon">
+
+                    <i class="bi bi-heart-pulse-fill"></i>
+
+                  </div>
+
+                  <div class="organization-title">
+
+                    <h3>
+                      {{ organization.organizationName }}
+                    </h3>
+
+                    <p>
+
+                      <i class="bi bi-geo-alt-fill"></i>
+
+                      {{ getCoverageLabel(organization) }}
+
+                    </p>
+
+                  </div>
+
+                </div>
+
+
+                <!-- Description -->
+
+                <div class="organization-description">
+
+                  <p>{{ organization.description }}</p>
+
+                </div>
+
+
+                <!-- Contact Number -->
+
+                @if (organization.phone) {
+
+                  <div class="organization-contact">
+
+                    @if (
+                      organization.contactType === 'WHATSAPP'
+                    ) {
+
+                      <i class="bi bi-whatsapp"></i>
+
+                    } @else {
+
+                      <i class="bi bi-telephone-fill"></i>
+
+                    }
+
+                    <span>{{ organization.phone }}</span>
+
+                  </div>
+
+                }
+
+
+                <!-- Action Buttons -->
+
+                <div class="organization-actions">
+
+                  @if (
+                    getContactLink(organization);
+                    as contactLink
+                  ) {
+
+                    @if (
+                      organization.contactType === 'WHATSAPP'
+                    ) {
+
+                      <a
+                        class="contact-btn whatsapp-btn"
+                        [href]="contactLink"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        <i class="bi bi-whatsapp"></i>
+
+                        WhatsApp
+
+                      </a>
+
+                    } @else {
+
+                      <a
+                        class="contact-btn"
+                        [href]="contactLink">
+
+                        <i class="bi bi-telephone-fill"></i>
+
+                        Contact
+
+                      </a>
+
+                    }
+
+                  }
+
+
+                  @if (
+                    getWebsiteLink(organization.website);
+                    as websiteLink
+                  ) {
+
+                    <a
+                      class="website-btn"
+                      [href]="websiteLink"
+                      target="_blank"
+                      rel="noopener noreferrer">
+
+                      <i class="bi bi-globe"></i>
+
+                      Visit Website
+
+                    </a>
+
+                  }
+
+                </div>
+
+              </div>
+
+            }
+
+          </div>
+
+        </section>
+
+      }
+
+
+      <!-- Empty State -->
+
+      @if (
+        nationalOrganizations.length === 0 &&
+        regionalOrganizations.length === 0
+      ) {
+
+        <div class="empty-state">
+
+          <i class="bi bi-heart-pulse"></i>
+
+          <h3>No Organizations Available</h3>
+
+          <p>
+
+            Blood support organizations are currently
+            unavailable. Please try again later.
+
+          </p>
+
+          <button
+            class="retry-btn"
+            (click)="loadOrganizations()">
+
+            Retry
+
+          </button>
+
+        </div>
+
+      }
+
+    }
+
+
+    <!-- Important Information -->
+
+    <div class="information-card">
+
+      <i class="bi bi-info-circle-fill"></i>
+
+      <div>
+
+        <h4>Important Information</h4>
+
+        <p>
+
+          Blood availability and response times are not
+          guaranteed. Some listed contacts are general
+          enquiry numbers rather than emergency helplines.
+          Please contact the treating hospital immediately
+          for urgent medical requirements.
+
+        </p>
+
+      </div>
+
+    </div>
+
+  </main>
+
+</div>

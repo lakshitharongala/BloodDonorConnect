@@ -1,0 +1,794 @@
+<div class="dashboard">
+
+  <!-- DASHBOARD HEADER -->
+
+  <header class="dashboard-header">
+
+    <div class="brand">
+
+      <div class="brand-symbol">
+        <i class="bi bi-droplet-fill"></i>
+      </div>
+
+      <div class="brand-text">
+
+        <div class="brand-name">
+          Blood Donor <span>Connect</span>
+        </div>
+
+        <small>Donor Dashboard</small>
+
+      </div>
+
+    </div>
+
+    <div class="header-buttons">
+
+      <button
+        type="button"
+        class="back-home-btn"
+        (click)="goToHome()"
+        [disabled]="isLoggingOut || isSaving || isUpdating || isUpdatingContact || isLoading">
+
+        <i class="bi bi-house-door"></i>
+        Home
+
+      </button>
+
+      <button
+        type="button"
+        class="logout-btn"
+        (click)="logout()"
+        [disabled]="isLoggingOut || isSaving || isUpdating || isUpdatingContact || isLoading">
+
+        <i class="bi bi-box-arrow-right"></i>
+
+        {{ isLoggingOut ? 'Logging out...' : 'Logout' }}
+
+      </button>
+
+    </div>
+
+  </header>
+
+
+  <main class="dashboard-content">
+
+    <!-- LOADING STATE -->
+
+    @if (isLoading) {
+
+      <div class="dashboard-loading">
+
+        <div class="spinner-border text-danger" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+
+        <p>Loading donor profile...</p>
+
+      </div>
+
+    }
+
+
+    <!-- ERROR MESSAGE -->
+
+    @if (errorMessage) {
+
+      <div class="alert alert-danger" role="alert">
+
+        <i class="bi bi-exclamation-circle"></i>
+
+        {{ errorMessage }}
+
+      </div>
+
+    }
+
+
+    <!-- SUCCESS MESSAGE -->
+
+    @if (successMessage) {
+
+      <div class="alert alert-success" role="status">
+
+        <i class="bi bi-check-circle"></i>
+
+        {{ successMessage }}
+
+      </div>
+
+    }
+
+
+    @if (donor; as profile) {
+
+      <!-- WELCOME BANNER -->
+
+      <section class="welcome-section">
+
+        <div class="welcome-content">
+
+          <div class="welcome-label">
+
+            <i class="bi bi-stars"></i>
+            YOUR DONOR SPACE
+
+          </div>
+
+          <h1>Welcome, {{ profile.fullName }}!</h1>
+
+          <p>
+            Small acts of kindness can save lives.
+          </p>
+
+        </div>
+
+        <!-- CUSTOM HEART SYMBOL -->
+
+        <div class="welcome-art">
+
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 100 100"
+            width="130"
+            height="130"
+            aria-hidden="true">
+
+            <circle
+              cx="50"
+              cy="50"
+              r="46"
+              fill="#ffffff"
+              opacity="0.12"
+            />
+
+            <path
+              d="M50 76C42 68 19 52 19 35C19 17 41 13 50 30C59 13 81 17 81 35C81 52 58 68 50 76Z"
+              fill="#ffffff"
+              opacity="0.95"
+            />
+
+            <path
+              d="M22 47H37L43 35L52 59L60 43L66 47H78"
+              stroke="#b91c26"
+              stroke-width="3"
+              fill="none"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+
+          </svg>
+
+        </div>
+
+      </section>
+
+
+      <!-- SUMMARY CARDS -->
+
+      <div class="summary-grid">
+
+        <!-- BLOOD GROUP -->
+
+        <div class="summary-card blood-group-card">
+
+          <div class="summary-icon">
+            <i class="bi bi-droplet-fill"></i>
+          </div>
+
+          <div class="summary-info">
+
+            <h3>Blood Group</h3>
+
+            <h2>{{ profile.bloodGroup }}</h2>
+
+          </div>
+
+        </div>
+
+
+        <!-- LOCATION -->
+
+        <div class="summary-card location-card">
+
+          <div class="summary-icon">
+            <i class="bi bi-geo-alt-fill"></i>
+          </div>
+
+          <div class="summary-info">
+
+            <h3>Location</h3>
+
+            <h2>{{ profile.city }}</h2>
+
+          </div>
+
+        </div>
+
+
+        <!-- AVAILABILITY -->
+
+        <div class="summary-card status-card">
+
+          <div class="summary-icon">
+            <i class="bi bi-heart-pulse-fill"></i>
+          </div>
+
+          <div class="summary-info">
+
+            <h3>Availability</h3>
+
+            <h2
+              [class.text-success]="profile.availability"
+              [class.text-danger]="!profile.availability">
+
+              <span
+                class="status-dot"
+                [class.status-available]="profile.availability"
+                [class.status-unavailable]="!profile.availability">
+              </span>
+
+              {{ profile.availability ? 'Available' : 'Unavailable' }}
+
+            </h2>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- MAIN DASHBOARD DETAILS -->
+
+      <div class="details-grid">
+
+        <!-- MY PROFILE -->
+
+        <section class="profile-card">
+
+          @if (!isEditing) {
+
+            <!-- PROFILE HEADER -->
+
+            <div class="profile-header">
+
+              <div class="profile-avatar">
+
+                {{ profile.fullName.trim().charAt(0).toUpperCase() }}{{ profile.fullName.trim().includes(' ') ? profile.fullName.trim().split(' ').slice(-1)[0].charAt(0).toUpperCase() : '' }}
+
+              </div>
+
+              <div class="profile-heading">
+
+                <h3>{{ profile.fullName }}</h3>
+
+                <p>Blood Donor Profile</p>
+
+              </div>
+
+              <button
+                type="button"
+                class="edit-profile-btn"
+                (click)="startEditing()"
+                [disabled]="isLoggingOut || isUpdatingContact">
+
+                <i class="bi bi-pencil-square"></i>
+                Edit Profile
+
+              </button>
+
+            </div>
+
+
+            <!-- PROFILE INFORMATION -->
+
+            <div class="profile-section-title">
+
+              <h4>Personal Information</h4>
+
+            </div>
+
+            <div class="profile-information">
+
+              <!-- FULL NAME -->
+
+              <div class="profile-row">
+
+                <span>
+                  <i class="bi bi-person"></i>
+                  Full Name
+                </span>
+
+                <strong>{{ profile.fullName }}</strong>
+
+              </div>
+
+
+              <!-- EMAIL -->
+
+              <div class="profile-row">
+
+                <span>
+                  <i class="bi bi-envelope"></i>
+                  Email Address
+                </span>
+
+                <strong>{{ profile.email }}</strong>
+
+              </div>
+
+
+              <!-- PHONE -->
+
+              <div class="profile-row">
+
+                <span>
+                  <i class="bi bi-telephone"></i>
+                  Phone Number
+                </span>
+
+                <strong>{{ profile.phone }}</strong>
+
+              </div>
+
+
+              <!-- BLOOD GROUP -->
+
+              <div class="profile-row">
+
+                <span>
+                  <i class="bi bi-droplet"></i>
+                  Blood Group
+                </span>
+
+                <strong class="blood-group-value">
+                  {{ profile.bloodGroup }}
+                </strong>
+
+              </div>
+
+
+              <!-- CITY -->
+
+              <div class="profile-row">
+
+                <span>
+                  <i class="bi bi-geo-alt"></i>
+                  City
+                </span>
+
+                <strong>{{ profile.city }}</strong>
+
+              </div>
+
+
+              <!-- ADDRESS -->
+
+              <div class="profile-row">
+
+                <span>
+                  <i class="bi bi-house-door"></i>
+                  Address
+                </span>
+
+                <strong>{{ profile.address }}</strong>
+
+              </div>
+
+            </div>
+
+          } @else {
+
+            <!-- EDIT PROFILE HEADER -->
+
+            <div class="section-header">
+
+              <div class="section-icon">
+                <i class="bi bi-pencil-square"></i>
+              </div>
+
+              <div class="section-heading">
+
+                <h3>Edit Profile</h3>
+
+                <p>Update your personal information.</p>
+
+              </div>
+
+            </div>
+
+
+            <!-- EDIT PROFILE FORM -->
+
+            <form class="edit-profile-form">
+
+              <!-- FULL NAME -->
+
+              <div class="mb-3">
+
+                <label for="fullName" class="form-label">
+                  Full Name
+                </label>
+
+                <input
+                  id="fullName"
+                  type="text"
+                  class="form-control"
+                  name="fullName"
+                  [(ngModel)]="editProfile.fullName"
+                  maxlength="100"
+                  [disabled]="isSaving || isLoggingOut"
+                  required
+                />
+
+              </div>
+
+
+              <!-- EMAIL -->
+
+              <div class="mb-3">
+
+                <label for="email" class="form-label">
+                  Email Address
+                </label>
+
+                <input
+                  id="email"
+                  type="email"
+                  class="form-control"
+                  [value]="profile.email"
+                  disabled
+                />
+
+                <small class="text-muted">
+
+                  <i class="bi bi-lock"></i>
+                  Email address cannot be changed.
+
+                </small>
+
+              </div>
+
+
+              <!-- PHONE NUMBER -->
+
+              <div class="mb-3">
+
+                <label for="phone" class="form-label">
+                  Phone Number
+                </label>
+
+                <input
+                  id="phone"
+                  type="tel"
+                  class="form-control"
+                  name="phone"
+                  [(ngModel)]="editProfile.phone"
+                  maxlength="10"
+                  pattern="[0-9]{10}"
+                  [disabled]="isSaving || isLoggingOut"
+                  required
+                />
+
+              </div>
+
+
+              <!-- BLOOD GROUP -->
+
+              <div class="mb-3">
+
+                <label for="bloodGroup" class="form-label">
+                  Blood Group
+                </label>
+
+                <select
+                  id="bloodGroup"
+                  class="form-select"
+                  name="bloodGroup"
+                  [(ngModel)]="editProfile.bloodGroup"
+                  [disabled]="isSaving || isLoggingOut"
+                  required>
+
+                  @for (group of bloodGroups; track group) {
+
+                    <option [value]="group">
+                      {{ group }}
+                    </option>
+
+                  }
+
+                </select>
+
+              </div>
+
+
+              <!-- CITY -->
+
+              <div class="mb-3">
+
+                <label for="city" class="form-label">
+                  City
+                </label>
+
+                <input
+                  id="city"
+                  type="text"
+                  class="form-control"
+                  name="city"
+                  [(ngModel)]="editProfile.city"
+                  maxlength="100"
+                  [disabled]="isSaving || isLoggingOut"
+                  required
+                />
+
+              </div>
+
+
+              <!-- ADDRESS -->
+
+              <div class="mb-3">
+
+                <label for="address" class="form-label">
+                  Address
+                </label>
+
+                <textarea
+                  id="address"
+                  class="form-control"
+                  name="address"
+                  rows="3"
+                  [(ngModel)]="editProfile.address"
+                  maxlength="1000"
+                  [disabled]="isSaving || isLoggingOut"
+                  required>
+                </textarea>
+
+              </div>
+
+
+              <!-- SAVE AND CANCEL -->
+
+              <div class="form-actions">
+
+                <button
+                  type="button"
+                  class="primary-btn"
+                  (click)="saveProfile()"
+                  [disabled]="isSaving || isLoggingOut || isUpdatingContact">
+
+                  <i class="bi bi-check-circle"></i>
+
+                  {{ isSaving ? 'Saving...' : 'Save Profile' }}
+
+                </button>
+
+                <button
+                  type="button"
+                  class="cancel-btn"
+                  (click)="cancelEditing()"
+                  [disabled]="isSaving || isLoggingOut">
+
+                  <i class="bi bi-x-circle"></i>
+                  Cancel
+
+                </button>
+
+              </div>
+
+            </form>
+
+          }
+
+        </section>
+
+
+        <!-- RIGHT SIDE CARDS -->
+
+        <div class="right-side-cards">
+
+          <!-- DONATION AVAILABILITY -->
+
+          <section class="availability-card">
+
+            <div class="section-header">
+
+              <div class="section-icon">
+
+                <i class="bi bi-heart-pulse"></i>
+
+              </div>
+
+              <div class="section-heading">
+
+                <h3>Donation Availability</h3>
+
+                <p>Manage your readiness to donate.</p>
+
+              </div>
+
+            </div>
+
+
+            <div class="availability-control">
+
+              <div class="control-text">
+
+                <strong>Available to Donate</strong>
+
+                <small
+                  [class.text-success]="profile.availability"
+                  [class.text-muted]="!profile.availability">
+
+                  {{ profile.availability
+                    ? 'Currently visible in donor searches'
+                    : 'Currently hidden from donor searches' }}
+
+                </small>
+
+              </div>
+
+              <label class="switch">
+
+                <input
+                  type="checkbox"
+                  aria-label="Available to Donate"
+                  [checked]="profile.availability"
+                  [disabled]="isUpdating || isLoggingOut"
+                  (change)="toggleAvailability($event)"
+                />
+
+                <span class="slider"></span>
+
+              </label>
+
+            </div>
+
+
+            @if (isUpdating) {
+
+              <p class="updating-text">
+                Updating availability...
+              </p>
+
+            }
+
+
+            <div class="availability-note">
+
+              <i class="bi bi-info-circle"></i>
+
+              <span>
+                Keep your availability updated so people can
+                find potential donors when needed.
+              </span>
+
+            </div>
+
+          </section>
+
+
+          <!-- CONTACT PREFERENCES -->
+
+          <section class="contact-preference-card">
+
+            <div class="section-header">
+
+              <div class="section-icon">
+
+                <i class="bi bi-shield-check"></i>
+
+              </div>
+
+              <div class="section-heading">
+
+                <h3>Contact Preferences</h3>
+
+                <p>Your information. Your choice.</p>
+
+              </div>
+
+            </div>
+
+
+            <div class="availability-control">
+
+              <div class="control-text">
+
+                <strong>Share Phone Number</strong>
+
+                <small>
+                  Control access to your contact details.
+                </small>
+
+              </div>
+
+              <label class="switch">
+
+                <input
+                  type="checkbox"
+                  aria-label="Share Phone Number in Donor Search"
+                  [checked]="profile.sharePhone"
+                  [disabled]="isUpdatingContact || isLoggingOut || isSaving || isEditing"
+                  (change)="toggleContactPreference($event)"
+                />
+
+                <span class="slider"></span>
+
+              </label>
+
+            </div>
+
+
+            @if (isUpdatingContact) {
+
+              <p class="updating-text">
+
+                Saving contact preference...
+
+              </p>
+
+            }
+
+
+            <!-- CONTACT PRIVACY STATUS -->
+
+            <div
+              class="availability-note privacy-note"
+              [class.sharing-enabled]="profile.sharePhone">
+
+              @if (profile.sharePhone) {
+
+                <i class="bi bi-eye-fill"></i>
+
+                <span>
+
+                  Phone number sharing is enabled for donor
+                  search. Eligible logged-in users can access
+                  your contact number when you are available
+                  to donate.
+
+                </span>
+
+              } @else {
+
+                <i class="bi bi-lock-fill"></i>
+
+                <span>
+
+                  Your phone number will not be shared
+                  through general donor search.
+
+                </span>
+
+              }
+
+            </div>
+
+
+            <div class="contact-information">
+
+              <i class="bi bi-info-circle"></i>
+
+              <small>
+
+                Contact permissions for accepted blood
+                requests are managed separately on the
+                Blood Requests page.
+
+              </small>
+
+            </div>
+
+          </section>
+
+        </div>
+
+      </div>
+
+    }
+
+  </main>
+
+</div>

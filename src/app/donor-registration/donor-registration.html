@@ -1,0 +1,428 @@
+
+<div class="registration-page">
+
+  <!-- PAGE HEADER -->
+
+  <header class="page-header">
+
+    <a class="brand-area" routerLink="/">
+
+      <i class="bi bi-droplet-fill brand-icon"></i>
+
+      <div>
+        <h2>Blood Donor <span>Connect</span></h2>
+        <p>Donate Blood • Save Lives</p>
+      </div>
+
+    </a>
+
+    <a class="back-btn" routerLink="/">
+      <i class="bi bi-arrow-left"></i>
+      Back to Home
+    </a>
+
+  </header>
+
+
+  <!-- REGISTRATION CONTAINER -->
+
+  <div class="registration-container">
+
+    <div class="registration-card">
+
+
+      <!-- DYNAMIC REGISTRATION HEADER -->
+
+      <div class="registration-header">
+
+        <div class="registration-icon">
+
+          <i [class]="pageIcon"></i>
+
+        </div>
+
+        <h2>{{ pageHeading }}</h2>
+
+        <p>{{ pageSubtitle }}</p>
+
+      </div>
+
+
+      <!-- REGISTRATION FORM -->
+
+      <form [formGroup]="donorForm" (ngSubmit)="onSubmit()">
+
+
+        <!-- PERSONAL INFORMATION -->
+
+        <section class="form-section">
+
+          <div class="section-heading">
+
+            <i class="bi bi-person-circle"></i>
+
+            <h3>Personal Information</h3>
+
+          </div>
+
+          <div class="form-grid">
+
+
+            <!-- FULL NAME -->
+
+            <div class="form-group">
+
+              <label for="fullName">Full Name</label>
+
+              <div class="input-wrapper">
+
+                <i class="bi bi-person"></i>
+
+                <input
+                  id="fullName"
+                  type="text"
+                  class="form-control"
+                  formControlName="fullName"
+                  placeholder="Enter your full name"
+                  autocomplete="name"
+                />
+
+              </div>
+
+              @if (donorForm.get('fullName')?.touched && donorForm.get('fullName')?.hasError('required')) {
+
+                <small class="text-danger">
+                  Full name is required.
+                </small>
+
+              }
+
+            </div>
+
+
+            <!-- EMAIL -->
+
+            <div class="form-group">
+
+              <label for="email">Email Address</label>
+
+              <div class="input-wrapper">
+
+                <i class="bi bi-envelope"></i>
+
+                <input
+                  id="email"
+                  type="email"
+                  class="form-control"
+                  formControlName="email"
+                  placeholder="Enter your email"
+                  autocomplete="email"
+                />
+
+              </div>
+
+              @if (donorForm.get('email')?.touched && donorForm.get('email')?.hasError('required')) {
+
+                <small class="text-danger">
+                  Email is required.
+                </small>
+
+              }
+
+              @if (donorForm.get('email')?.touched && donorForm.get('email')?.hasError('email')) {
+
+                <small class="text-danger">
+                  Please enter a valid email address.
+                </small>
+
+              }
+
+            </div>
+
+
+            <!-- PHONE NUMBER -->
+
+            <div class="form-group">
+
+              <label for="phone">Phone Number</label>
+
+              <div class="input-wrapper">
+
+                <i class="bi bi-telephone"></i>
+
+                <input
+                  id="phone"
+                  type="tel"
+                  class="form-control"
+                  formControlName="phone"
+                  placeholder="Enter 10-digit phone number"
+                  maxlength="10"
+                  autocomplete="tel"
+                />
+
+              </div>
+
+              @if (donorForm.get('phone')?.touched && donorForm.get('phone')?.hasError('required')) {
+
+                <small class="text-danger">
+                  Phone number is required.
+                </small>
+
+              }
+
+              @if (donorForm.get('phone')?.touched && donorForm.get('phone')?.hasError('pattern')) {
+
+                <small class="text-danger">
+                  Enter a valid 10-digit phone number.
+                </small>
+
+              }
+
+            </div>
+
+
+            <!-- PASSWORD -->
+
+            <div class="form-group">
+
+              <label for="password">Password</label>
+
+              <div class="input-wrapper">
+
+                <i class="bi bi-lock"></i>
+
+                <input
+                  id="password"
+                  type="password"
+                  class="form-control"
+                  formControlName="password"
+                  placeholder="Create a password"
+                  autocomplete="new-password"
+                />
+
+              </div>
+
+              @if (donorForm.get('password')?.touched && donorForm.get('password')?.hasError('required')) {
+
+                <small class="text-danger">
+                  Password is required.
+                </small>
+
+              }
+
+              @if (donorForm.get('password')?.touched && donorForm.get('password')?.hasError('minlength')) {
+
+                <small class="text-danger">
+                  Password must contain at least 6 characters.
+                </small>
+
+              }
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- DONATION DETAILS -->
+
+        <section class="form-section donation-section">
+
+          <div class="section-heading">
+
+            <i class="bi bi-heart-pulse"></i>
+
+            <h3>Donation Details</h3>
+
+          </div>
+
+          <div class="form-grid">
+
+
+            <!-- BLOOD GROUP -->
+
+            <div class="form-group">
+
+              <label for="bloodGroup">Blood Group</label>
+
+              <div class="input-wrapper">
+
+                <i class="bi bi-droplet-fill blood-icon"></i>
+
+                <select
+                  id="bloodGroup"
+                  class="form-select"
+                  formControlName="bloodGroup">
+
+                  <option value="">Select Blood Group</option>
+                  <option value="A+">A+</option>
+                  <option value="A-">A-</option>
+                  <option value="B+">B+</option>
+                  <option value="B-">B-</option>
+                  <option value="O+">O+</option>
+                  <option value="O-">O-</option>
+                  <option value="AB+">AB+</option>
+                  <option value="AB-">AB-</option>
+
+                </select>
+
+              </div>
+
+              @if (donorForm.get('bloodGroup')?.touched && donorForm.get('bloodGroup')?.hasError('required')) {
+
+                <small class="text-danger">
+                  Please select your blood group.
+                </small>
+
+              }
+
+            </div>
+
+
+            <!-- CITY -->
+
+            <div class="form-group">
+
+              <label for="city">City</label>
+
+              <div class="input-wrapper">
+
+                <i class="bi bi-geo-alt"></i>
+
+                <input
+                  id="city"
+                  type="text"
+                  class="form-control"
+                  formControlName="city"
+                  placeholder="Enter your city"
+                  autocomplete="address-level2"
+                />
+
+              </div>
+
+              @if (donorForm.get('city')?.touched && donorForm.get('city')?.hasError('required')) {
+
+                <small class="text-danger">
+                  City is required.
+                </small>
+
+              }
+
+            </div>
+
+
+            <!-- ADDRESS -->
+
+            <div class="form-group full-width">
+
+              <label for="address">Address</label>
+
+              <div class="input-wrapper textarea-wrapper">
+
+                <i class="bi bi-house-door"></i>
+
+                <textarea
+                  id="address"
+                  class="form-control"
+                  formControlName="address"
+                  rows="3"
+                  placeholder="Enter your complete address"
+                  autocomplete="street-address"
+                ></textarea>
+
+              </div>
+
+              @if (donorForm.get('address')?.touched && donorForm.get('address')?.hasError('required')) {
+
+                <small class="text-danger">
+                  Address is required.
+                </small>
+
+              }
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- DONOR AVAILABILITY -->
+
+        <div class="availability-card">
+
+          <div class="availability-info">
+
+            <div class="availability-icon">
+              <i class="bi bi-heart-pulse"></i>
+            </div>
+
+            <div>
+
+              <label
+                class="availability-title"
+                for="availability">
+
+                Available to Donate
+
+              </label>
+
+              <p>I am currently available to donate blood.</p>
+
+            </div>
+
+          </div>
+
+
+          <!-- AVAILABILITY SWITCH -->
+
+          <label class="availability-switch">
+
+            <input
+              type="checkbox"
+              id="availability"
+              role="switch"
+              aria-label="Available to donate blood"
+              formControlName="availability"
+            />
+
+            <span class="switch-slider"></span>
+
+          </label>
+
+        </div>
+
+
+        <!-- REGISTER BUTTON -->
+
+        <button
+          type="submit"
+          class="btn register-submit">
+
+          <i class="bi bi-person-plus"></i>
+
+          Register as Donor
+
+          <i class="bi bi-arrow-right submit-arrow"></i>
+
+        </button>
+
+
+        <!-- LOGIN LINK -->
+
+        <p class="login-text">
+
+          Already registered?
+
+          <a routerLink="/login">Login here</a>
+
+        </p>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>

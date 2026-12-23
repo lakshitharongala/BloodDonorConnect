@@ -1,0 +1,1043 @@
+
+<div class="find-donors-page">
+
+  <!-- PAGE HEADER -->
+
+  <header class="page-header">
+
+    <a class="brand-area" routerLink="/">
+
+      <i class="bi bi-droplet-fill brand-icon"></i>
+
+      <div>
+        <h2>Blood Donor <span>Connect</span></h2>
+        <p>Donate Blood • Save Lives</p>
+      </div>
+
+    </a>
+
+    <a routerLink="/" class="back-home">
+      <i class="bi bi-arrow-left"></i>
+      Back to Home
+    </a>
+
+  </header>
+
+
+  <!-- PREMIUM HERO SECTION -->
+
+  <section class="search-hero">
+
+    <div class="hero-content">
+
+      <div class="hero-label">
+
+        <i class="bi bi-heart-pulse-fill"></i>
+        Every Drop Counts
+
+      </div>
+
+      <h1>Find a Donor. Save a Life.</h1>
+
+      <p>
+        Connect with available blood donors in your area
+        and help someone in need.
+      </p>
+
+    </div>
+
+    <div class="hero-decoration" aria-hidden="true">
+
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 220 180"
+        fill="none">
+
+        <path
+          d="M110 155 C90 140 25 95 25 52
+             C25 8 85 0 110 42
+             C135 0 195 8 195 52
+             C195 95 130 140 110 155Z"
+          stroke="currentColor"
+          stroke-width="5"
+        />
+
+        <path
+          d="M5 85 H60 L78 60 L98 115
+             L122 38 L143 85 H215"
+          stroke="currentColor"
+          stroke-width="5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+
+      </svg>
+
+    </div>
+
+  </section>
+
+
+  <!-- MAIN CONTAINER -->
+
+  <main class="search-container">
+
+
+    <!-- SEARCH CARD -->
+
+    <section class="search-card">
+
+      <div class="search-card-heading">
+
+        <div class="search-heading-icon">
+          <i class="bi bi-search"></i>
+        </div>
+
+        <div>
+
+          <h2>Find Your Blood Match</h2>
+
+          <p>
+            Select the required blood group and location.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- BLOOD GROUP SELECTION -->
+
+      <div class="blood-group-section">
+
+        <h3 class="field-heading">
+
+          <i class="bi bi-droplet-fill"></i>
+
+          Select Blood Group
+
+        </h3>
+
+        <div
+          class="blood-group-grid"
+          role="group"
+          aria-label="Select blood group">
+
+          @for (
+            group of ['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-'];
+            track group
+          ) {
+
+            <button
+              type="button"
+              class="blood-group-card"
+              [class.selected]="bloodGroup === group"
+              [attr.aria-pressed]="bloodGroup === group"
+              (click)="bloodGroup = group"
+              [disabled]="isSearching ||
+                          isDetectingLocation ||
+                          contactingDonorId !== null ||
+                          showRequestForm ||
+                          isSendingRequest">
+
+              <i class="bi bi-droplet-fill group-icon"></i>
+
+              <span class="group-name">
+                {{ group }}
+              </span>
+
+              @if (bloodGroup === group) {
+
+                <i class="bi bi-check-circle-fill selected-check"></i>
+
+              }
+
+            </button>
+
+          }
+
+        </div>
+
+      </div>
+
+
+      <!-- LOCATION SEARCH -->
+
+      <div class="location-search-section">
+
+        <label for="searchCity" class="field-heading">
+
+          <i class="bi bi-geo-alt-fill"></i>
+
+          Search Location
+
+        </label>
+
+
+        <!-- LOCATION INPUT WITH AUTOCOMPLETE -->
+
+        <div
+          class="location-input-wrapper"
+          (focusout)="!$any($event.currentTarget).contains($event.relatedTarget) && closeCitySuggestions()"
+          (keydown.escape)="closeCitySuggestions()">
+
+          <i class="bi bi-geo-alt location-input-icon"></i>
+
+          <input
+            id="searchCity"
+            type="text"
+            class="form-control city-input"
+            placeholder="Enter your city"
+            [ngModel]="city"
+            (ngModelChange)="onCityInput($event)"
+            (focus)="openCitySuggestions()"
+            autocomplete="off"
+            [attr.aria-describedby]="showCitySuggestions ? 'citySuggestionStatus' : null"
+            [disabled]="isSearching ||
+                        isDetectingLocation ||
+                        contactingDonorId !== null ||
+                        showRequestForm ||
+                        isSendingRequest"
+            maxlength="100"
+            (keyup.enter)="searchDonors()"
+          />
+
+
+          <!-- CITY SUGGESTIONS DROPDOWN -->
+
+          @if (
+            showCitySuggestions &&
+            citySuggestions.length > 0
+          ) {
+
+            <div
+              class="city-suggestions-dropdown"
+              role="group"
+              aria-label="Matching locations">
+
+              <span
+                id="citySuggestionStatus"
+                class="visually-hidden"
+                role="status">
+
+                {{ citySuggestions.length }} matching locations.
+                Press Tab to select a suggestion.
+
+              </span>
+
+              @for (
+                suggestion of citySuggestions;
+                track suggestion.name + ',' + suggestion.state
+              ) {
+
+                <button
+                  type="button"
+                  class="city-suggestion-item"
+                  (mousedown)="$event.preventDefault()"
+                  (click)="selectCity(suggestion)"
+                  [disabled]="isSearching ||
+                              isDetectingLocation ||
+                              contactingDonorId !== null ||
+                              showRequestForm ||
+                              isSendingRequest">
+
+                  <div class="suggestion-location-icon">
+
+                    <i class="bi bi-geo-alt-fill"></i>
+
+                  </div>
+
+                  <div class="suggestion-details">
+
+                    <span class="suggestion-city-name">
+
+                      {{ suggestion.name }}
+
+                    </span>
+
+                    <span class="suggestion-state-name">
+
+                      {{ suggestion.state }}{{ suggestion.state ? ', ' : '' }}India
+
+                    </span>
+
+                  </div>
+
+                  <i
+                    class="bi bi-arrow-up-left suggestion-arrow"
+                    aria-hidden="true">
+                  </i>
+
+                </button>
+
+              }
+
+            </div>
+
+          }
+
+        </div>
+
+
+        <!-- USE MY LOCATION -->
+
+        <div class="location-section">
+
+          <button
+            type="button"
+            class="location-btn"
+            (click)="useMyLocation()"
+            [disabled]="isDetectingLocation ||
+                        isSearching ||
+                        contactingDonorId !== null ||
+                        showRequestForm ||
+                        isSendingRequest">
+
+            @if (isDetectingLocation) {
+
+              <span
+                class="spinner-border spinner-border-sm"
+                aria-hidden="true">
+              </span>
+
+              Detecting location...
+
+            } @else {
+
+              <i class="bi bi-crosshair"></i>
+
+              Use My Location
+
+            }
+
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- LOCATION SUCCESS MESSAGE -->
+
+      @if (locationSuccessMessage) {
+
+        <div
+          class="alert alert-success mt-3"
+          role="status">
+
+          <i class="bi bi-check-circle-fill"></i>
+
+          {{ locationSuccessMessage }}
+
+        </div>
+
+      }
+
+
+      <!-- LOCATION ERROR MESSAGE -->
+
+      @if (locationErrorMessage) {
+
+        <div
+          class="alert alert-warning mt-3"
+          role="alert">
+
+          <i class="bi bi-exclamation-circle-fill"></i>
+
+          {{ locationErrorMessage }}
+
+        </div>
+
+      }
+
+
+      <!-- SEARCH BUTTON -->
+
+      <button
+        type="button"
+        class="search-btn"
+        (click)="searchDonors()"
+        [disabled]="isSearching ||
+                    isDetectingLocation ||
+                    contactingDonorId !== null ||
+                    showRequestForm ||
+                    isSendingRequest">
+
+        @if (isSearching) {
+
+          <span
+            class="spinner-border spinner-border-sm"
+            aria-hidden="true">
+          </span>
+
+          Searching...
+
+        } @else {
+
+          <i class="bi bi-search"></i>
+
+          Search Donors
+
+          <i class="bi bi-arrow-right search-arrow"></i>
+
+        }
+
+      </button>
+
+    </section>
+
+
+    <!-- RESULTS SECTION -->
+
+    <section class="results-section">
+
+      <div class="results-heading">
+
+        <div>
+
+          <h2>
+
+            <i class="bi bi-people-fill"></i>
+
+            Available Donors
+
+          </h2>
+
+          <p>Connect with matching blood donors.</p>
+
+        </div>
+
+        @if (hasSearched && !isSearching && !errorMessage) {
+
+          <div class="results-count">
+
+            <i class="bi bi-person-check-fill"></i>
+
+            {{ donors.length }}
+            {{ donors.length === 1 ? 'match' : 'matches' }} found
+
+          </div>
+
+        }
+
+      </div>
+
+
+      <!-- CONTACT ERROR MESSAGE -->
+
+      @if (contactErrorMessage) {
+
+        <div class="alert alert-warning" role="alert">
+
+          <i class="bi bi-exclamation-circle-fill"></i>
+
+          {{ contactErrorMessage }}
+
+        </div>
+
+      }
+
+
+      <!-- REQUEST SUCCESS MESSAGE -->
+
+      @if (requestSuccessMessage) {
+
+        <div class="alert alert-success" role="status">
+
+          <i class="bi bi-check-circle-fill"></i>
+
+          {{ requestSuccessMessage }}
+
+        </div>
+
+      }
+
+
+      <!-- REQUEST ERROR MESSAGE -->
+
+      @if (requestErrorMessage && !showRequestForm) {
+
+        <div class="alert alert-warning" role="alert">
+
+          <i class="bi bi-exclamation-circle-fill"></i>
+
+          {{ requestErrorMessage }}
+
+        </div>
+
+      }
+
+
+      <!-- SEARCH ERROR -->
+
+      @if (errorMessage) {
+
+        <div class="alert alert-danger" role="alert">
+
+          {{ errorMessage }}
+
+        </div>
+
+      } @else if (isSearching) {
+
+
+        <!-- LOADING STATE -->
+
+        <div class="empty-results">
+
+          <div class="empty-icon">
+
+            <div
+              class="spinner-border text-danger"
+              role="status"
+              aria-label="Searching">
+            </div>
+
+          </div>
+
+          <h3>Searching for Donors...</h3>
+
+          <p>Please wait while we find matching donors.</p>
+
+        </div>
+
+      } @else if (!hasSearched) {
+
+
+        <!-- INITIAL EMPTY STATE -->
+
+        <div class="empty-results">
+
+          <div class="empty-icon">
+
+            <i class="bi bi-people"></i>
+
+          </div>
+
+          <h3>Your Search Starts Here</h3>
+
+          <p>
+            Select a blood group and enter your city
+            or use your current location to find
+            available donors.
+          </p>
+
+        </div>
+
+      } @else if (donors.length === 0) {
+
+
+        <!-- NO DONORS FOUND -->
+
+        <div class="empty-results">
+
+          <div class="empty-icon">
+
+            <i class="bi bi-person-x"></i>
+
+          </div>
+
+          <h3>No Donors Found</h3>
+
+          <p>
+            No available donors match your search.
+            Try another city or blood group.
+          </p>
+
+        </div>
+
+      } @else {
+
+
+        <!-- DONOR RESULT CARDS -->
+
+        <div class="donors-grid">
+
+          @for (donor of donors; track donor.donorId) {
+
+            <article class="donor-card">
+
+
+              <!-- DONOR HEADER -->
+
+              <div class="donor-card-header">
+
+                <div class="donor-blood-group">
+
+                  <i class="bi bi-droplet-fill"></i>
+
+                  <strong>{{ donor.bloodGroup }}</strong>
+
+                </div>
+
+                <div class="donor-identity">
+
+                  <h3>Blood Donor</h3>
+
+                  @if (donor.availability) {
+
+                    <span class="donor-status available">
+
+                      <i class="bi bi-check-circle-fill"></i>
+
+                      Available to Donate
+
+                    </span>
+
+                  } @else {
+
+                    <span class="donor-status unavailable">
+
+                      <i class="bi bi-clock-fill"></i>
+
+                      Currently Unavailable
+
+                    </span>
+
+                  }
+
+                  <div class="donor-city">
+
+                    <i class="bi bi-geo-alt-fill"></i>
+
+                    {{ donor.city }}
+
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- DONOR CONTACT SECTION -->
+
+              <div class="donor-contact-section">
+
+                @if (donor.sharePhone) {
+
+
+                  <!-- CONTACT SHARING ENABLED -->
+
+                  <div class="contact-information contact-enabled">
+
+                    <div class="contact-icon">
+
+                      <i class="bi bi-telephone-fill"></i>
+
+                    </div>
+
+                    <div>
+
+                      <h4>Contact Available</h4>
+
+                      <p>
+                        This donor allows phone contact.
+                      </p>
+
+                    </div>
+
+                  </div>
+
+                  <button
+                    type="button"
+                    class="call-donor-btn"
+                    (click)="contactDonor(donor)"
+                    [disabled]="!donor.availability ||
+                                contactingDonorId !== null ||
+                                isSearching ||
+                                isDetectingLocation ||
+                                showRequestForm ||
+                                isSendingRequest">
+
+                    @if (contactingDonorId === donor.donorId) {
+
+                      <span
+                        class="spinner-border spinner-border-sm"
+                        aria-hidden="true">
+                      </span>
+
+                      Connecting...
+
+                    } @else {
+
+                      <i class="bi bi-telephone-fill"></i>
+
+                      Call Donor
+
+                    }
+
+                  </button>
+
+                } @else {
+
+
+                  <!-- CONTACT PRIVACY ENABLED -->
+
+                  <div class="contact-information contact-private">
+
+                    <div class="contact-icon">
+
+                      <i class="bi bi-shield-lock-fill"></i>
+
+                    </div>
+
+                    <div>
+
+                      <h4>Contact Protected</h4>
+
+                      <p>
+                        This donor has chosen to keep
+                        their phone number private.
+                      </p>
+
+                    </div>
+
+                  </div>
+
+                }
+
+
+                <!-- SEND BLOOD REQUEST -->
+
+                <button
+                  type="button"
+                  class="send-request-btn"
+                  (click)="openRequestForm(donor)"
+                  [disabled]="!donor.availability ||
+                              isSearching ||
+                              isDetectingLocation ||
+                              contactingDonorId !== null ||
+                              showRequestForm ||
+                              isSendingRequest">
+
+                  <i class="bi bi-send-fill"></i>
+
+                  Send Blood Request
+
+                  <i class="bi bi-arrow-right request-arrow"></i>
+
+                </button>
+
+              </div>
+
+            </article>
+
+          }
+
+        </div>
+
+      }
+
+    </section>
+
+  </main>
+
+
+  <!-- BLOOD REQUEST FORM -->
+
+  @if (showRequestForm) {
+
+    <div class="request-modal-overlay">
+
+      <div
+        class="request-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="requestModalTitle">
+
+
+        <!-- MODAL HEADER -->
+
+        <div class="request-modal-header">
+
+          <h2 id="requestModalTitle">
+
+            <i class="bi bi-droplet-fill"></i>
+
+            Send Blood Request
+
+          </h2>
+
+          <button
+            type="button"
+            class="request-close-btn"
+            aria-label="Close blood request form"
+            (click)="closeRequestForm()"
+            [disabled]="isSendingRequest">
+
+            <i class="bi bi-x-lg"></i>
+
+          </button>
+
+        </div>
+
+        <p class="request-description">
+
+          Enter the required blood donation details
+          to send a request to this donor.
+
+        </p>
+
+
+        <!-- REQUEST FORM ERROR -->
+
+        @if (requestErrorMessage) {
+
+          <div class="alert alert-danger" role="alert">
+
+            <i class="bi bi-exclamation-circle-fill"></i>
+
+            {{ requestErrorMessage }}
+
+          </div>
+
+        }
+
+
+        <!-- REQUEST FORM -->
+
+        <form
+          class="blood-request-form"
+          (ngSubmit)="submitBloodRequest()">
+
+
+          <!-- BLOOD GROUP -->
+
+          <div class="mb-3">
+
+            <label
+              for="requestBloodGroup"
+              class="form-label">
+
+              Required Blood Group
+
+            </label>
+
+            <input
+              id="requestBloodGroup"
+              type="text"
+              class="form-control readonly-field"
+              name="requestBloodGroup"
+              [value]="requestForm.bloodGroup"
+              readonly
+            />
+
+          </div>
+
+
+          <!-- HOSPITAL NAME -->
+
+          <div class="mb-3">
+
+            <label
+              for="hospitalName"
+              class="form-label">
+
+              Hospital Name
+              <span class="text-danger">*</span>
+
+            </label>
+
+            <input
+              id="hospitalName"
+              type="text"
+              class="form-control"
+              name="hospitalName"
+              placeholder="Enter hospital name"
+              [(ngModel)]="requestForm.hospitalName"
+              maxlength="150"
+              [disabled]="isSendingRequest"
+              required
+            />
+
+          </div>
+
+
+          <!-- HOSPITAL CITY -->
+
+          <div class="mb-3">
+
+            <label
+              for="requestCity"
+              class="form-label">
+
+              City
+              <span class="text-danger">*</span>
+
+            </label>
+
+            <input
+              id="requestCity"
+              type="text"
+              class="form-control"
+              name="requestCity"
+              placeholder="Enter hospital city"
+              [(ngModel)]="requestForm.city"
+              maxlength="100"
+              [disabled]="isSendingRequest"
+              required
+            />
+
+          </div>
+
+
+          <div class="row g-3 mb-3">
+
+
+            <!-- BLOOD UNITS -->
+
+            <div class="col-md-6">
+
+              <label
+                for="unitsRequired"
+                class="form-label">
+
+                Units Required
+                <span class="text-danger">*</span>
+
+              </label>
+
+              <input
+                id="unitsRequired"
+                type="number"
+                class="form-control"
+                name="unitsRequired"
+                [(ngModel)]="requestForm.unitsRequired"
+                min="1"
+                max="2147483647"
+                step="1"
+                [disabled]="isSendingRequest"
+                required
+              />
+
+            </div>
+
+
+            <!-- REQUIRED DATE -->
+
+            <div class="col-md-6">
+
+              <label
+                for="requiredDate"
+                class="form-label">
+
+                Required Date
+                <span class="text-danger">*</span>
+
+              </label>
+
+              <input
+                id="requiredDate"
+                type="date"
+                class="form-control"
+                name="requiredDate"
+                [(ngModel)]="requestForm.requiredDate"
+                [min]="minDate"
+                [disabled]="isSendingRequest"
+                required
+              />
+
+            </div>
+
+          </div>
+
+
+          <!-- ADDITIONAL MESSAGE -->
+
+          <div class="mb-3">
+
+            <label
+              for="requestMessage"
+              class="form-label">
+
+              Additional Message (Optional)
+
+            </label>
+
+            <textarea
+              id="requestMessage"
+              class="form-control request-textarea"
+              name="requestMessage"
+              rows="3"
+              placeholder="Enter additional request details..."
+              [(ngModel)]="requestForm.message"
+              maxlength="1000"
+              [disabled]="isSendingRequest">
+            </textarea>
+
+            <small class="text-muted">
+
+              Do not include confidential patient details
+              or medical records.
+
+            </small>
+
+          </div>
+
+
+          <!-- REQUEST INFORMATION -->
+
+          <div class="request-info">
+
+            <i class="bi bi-info-circle-fill"></i>
+
+            <span>
+
+              Your request will be sent to the donor.
+              The donor can accept or reject your request.
+              Donation is subject to medical eligibility.
+
+            </span>
+
+          </div>
+
+
+          <!-- FORM BUTTONS -->
+
+          <div class="request-modal-footer">
+
+            <button
+              type="button"
+              class="request-cancel-btn"
+              (click)="closeRequestForm()"
+              [disabled]="isSendingRequest">
+
+              Cancel
+
+            </button>
+
+            <button
+              type="submit"
+              class="request-submit-btn"
+              [disabled]="isSendingRequest">
+
+              @if (isSendingRequest) {
+
+                <span
+                  class="spinner-border spinner-border-sm"
+                  aria-hidden="true">
+                </span>
+
+                Sending...
+
+              } @else {
+
+                <i class="bi bi-send-fill"></i>
+
+                Send Request
+
+              }
+
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  }
+
+</div>

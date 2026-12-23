@@ -1,7 +1,7 @@
 
 package com.blooddonorconnect.servlet;
 
-import com.blooddonorconnect.util.DBConnection;
+import com.blooddonorconnect.servlet.DBConnection;
 
 import java.io.IOException;
 import java.sql.Connection;

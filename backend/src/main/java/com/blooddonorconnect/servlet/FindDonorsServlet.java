@@ -13,7 +13,7 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import com.blooddonorconnect.util.DBConnection;
+import com.blooddonorconnect.servlet.DBConnection;
 
 @WebServlet("/find-donors")
 public class FindDonorsServlet extends HttpServlet {

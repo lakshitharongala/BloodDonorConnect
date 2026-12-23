@@ -13,7 +13,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
-import com.blooddonorconnect.util.DBConnection;
+import com.blooddonorconnect.servlet.DBConnection;
 
 @WebServlet("/update-blood-request-status")
 public class UpdateBloodRequestStatusServlet extends HttpServlet {

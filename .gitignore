@@ -1,51 +1,39 @@
-# Compiled output
-/dist
-/tmp
-/out-tsc
-/bazel-out
+# Dependencies
+node_modules/
 
-# Node
-/node_modules
-npm-debug.log
-yarn-error.log
+# Build files
+dist/
+build/
+target/
+out-tsc/
+.angular/
+*.class
 
-# IDEs and editors
-.idea/
-.project
-.classpath
-.c9/
-*.launch
-.settings/
-*.sublime-workspace
-
-# Visual Studio Code
-.vscode/*
-!.vscode/extensions.json
-.history/*
-
-# Miscellaneous
-/.angular/cache
-.sass-cache/
-/connect.lock
-/coverage
-/libpeerconnection.log
-testem.log
-/typings
-__screenshots__/
-
-# System files
-.DS_Store
-Thumbs.db
-
-# Sensitive configuration files
+# Environment and sensitive files
 .env
 .env.*
 !.env.example
 *.pem
 *.key
+*.p12
+*.jks
 
-# Local VS Code configurations
-.vscode/mcp.json
+# IDE and local configurations
+.metadata/
+.idea/
+*.launch
 .vscode/settings.json
 .vscode/launch.json
 .vscode/tasks.json
+
+# Logs
+*.log
+
+# Database backups
+*.dump
+*.backup
+*.bak
+
+# Operating system files
+.DS_Store
+Thumbs.db

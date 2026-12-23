@@ -1,4 +1,3 @@
-
 import {
   Component,
   OnInit,
@@ -27,6 +26,8 @@ export class Home implements OnInit {
   isLoggingOut = false;
   sessionError = '';
 
+  isMobileMenuOpen = false;
+
   constructor(
     private donorProfileService: DonorProfileService,
     private cdr: ChangeDetectorRef
@@ -34,6 +35,16 @@ export class Home implements OnInit {
 
   ngOnInit(): void {
     this.checkLoginStatus();
+  }
+
+  // Toggle mobile navigation
+  toggleMobileMenu(): void {
+    this.isMobileMenuOpen = !this.isMobileMenuOpen;
+  }
+
+  // Close mobile navigation
+  closeMobileMenu(): void {
+    this.isMobileMenuOpen = false;
   }
 
   // Check existing login session
@@ -93,6 +104,7 @@ export class Home implements OnInit {
         next: () => {
           this.isLoggedIn = false;
           this.sessionError = '';
+          this.closeMobileMenu();
         },
 
         error: (error) => {

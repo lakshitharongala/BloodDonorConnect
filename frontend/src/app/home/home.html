@@ -3,7 +3,11 @@
 <nav class="navbar navbar-expand-lg main-navbar">
   <div class="container-fluid px-4 px-lg-5">
 
-    <a class="navbar-brand brand-area" routerLink="/">
+    <a
+      class="navbar-brand brand-area"
+      routerLink="/"
+      (click)="closeMobileMenu()">
+
       <i class="bi bi-droplet-fill brand-icon"></i>
 
       <span>
@@ -11,24 +15,31 @@
           Blood Donor <span class="brand-red">Connect</span>
         </strong>
 
-        <small>Donate Blood • Save Lives</small>
+        <small>Donate Blood &bull; Save Lives</small>
       </span>
     </a>
 
     <button
       class="navbar-toggler"
       type="button"
-      data-bs-toggle="collapse"
-      data-bs-target="#mainNav"
+      (click)="toggleMobileMenu()"
       aria-controls="mainNav"
-      aria-expanded="false"
-      aria-label="Toggle navigation">
+      [attr.aria-expanded]="isMobileMenuOpen"
+      [attr.aria-label]="isMobileMenuOpen ? 'Close navigation' : 'Open navigation'">
 
-      <span class="navbar-toggler-icon"></span>
+      <i
+        class="bi"
+        [class.bi-list]="!isMobileMenuOpen"
+        [class.bi-x-lg]="isMobileMenuOpen"
+        aria-hidden="true">
+      </i>
 
     </button>
 
-    <div class="collapse navbar-collapse" id="mainNav">
+    <div
+      class="collapse navbar-collapse"
+      id="mainNav"
+      [class.show]="isMobileMenuOpen">
 
       <!-- MODERN NAVIGATION MENU -->
 
@@ -41,6 +52,7 @@
           <a
             class="nav-link active"
             routerLink="/"
+            (click)="closeMobileMenu()"
             aria-current="page">
 
             <i class="bi bi-house-door-fill"></i>
@@ -56,7 +68,8 @@
 
           <a
             class="nav-link"
-            routerLink="/blood-requests">
+            routerLink="/blood-requests"
+            (click)="closeMobileMenu()">
 
             <i class="bi bi-droplet-half"></i>
             <span>Blood Requests</span>
@@ -71,7 +84,8 @@
 
           <a
             class="nav-link"
-            routerLink="/about">
+            routerLink="/about"
+            (click)="closeMobileMenu()">
 
             <i class="bi bi-info-circle"></i>
             <span>About</span>
@@ -86,7 +100,8 @@
 
           <a
             class="nav-link"
-            routerLink="/contact">
+            routerLink="/contact"
+            (click)="closeMobileMenu()">
 
             <i class="bi bi-headset"></i>
             <span>Contact</span>
@@ -96,7 +111,6 @@
         </li>
 
       </ul>
-
 
       <!-- SESSION BASED NAVIGATION BUTTONS -->
 
@@ -127,6 +141,7 @@
             type="button"
             class="btn register-btn"
             routerLink="/dashboard"
+            (click)="closeMobileMenu()"
             [disabled]="isLoggingOut">
 
             <i class="bi bi-speedometer2"></i>
@@ -153,7 +168,8 @@
           <button
             type="button"
             class="btn login-btn"
-            routerLink="/login">
+            routerLink="/login"
+            (click)="closeMobileMenu()">
 
             Login
 
@@ -165,6 +181,7 @@
             type="button"
             class="btn register-btn"
             routerLink="/register"
+            (click)="closeMobileMenu()"
             [queryParams]="{ mode: 'account' }">
 
             Register

@@ -19,7 +19,7 @@ public class ContactServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
 
     private static final String ALLOWED_ORIGIN =
-            "http://localhost:4200";
+            AppConfig.FRONTEND_ORIGIN;
 
     private static final List<String> VALID_CATEGORIES =
             Arrays.asList(

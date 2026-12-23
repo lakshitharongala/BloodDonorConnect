@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../config/api.config';
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -25,7 +26,7 @@ export class ContactService {
   private http = inject(HttpClient);
 
   private apiUrl =
-    'http://localhost:8081/BloodDonorConnect/contact';
+    `${API_BASE_URL}/contact`;
 
 
   // SEND CONTACT MESSAGE

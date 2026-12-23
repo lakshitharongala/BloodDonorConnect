@@ -20,7 +20,7 @@ public class DonorAvailabilityServlet extends HttpServlet {
     private void setCorsHeaders(HttpServletResponse response) {
 
         response.setHeader("Access-Control-Allow-Origin",
-                "http://localhost:4200");
+                AppConfig.FRONTEND_ORIGIN);
 
         response.setHeader("Access-Control-Allow-Methods",
                 "POST, OPTIONS");
@@ -54,7 +54,7 @@ public class DonorAvailabilityServlet extends HttpServlet {
         response.setCharacterEncoding("UTF-8");
 
         // Protect against unauthorized cross-origin requests
-        if (!"http://localhost:4200".equals(
+        if (!AppConfig.FRONTEND_ORIGIN.equals(
                 request.getHeader("Origin"))) {
 
             response.setStatus(

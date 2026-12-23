@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../config/api.config';
 
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
@@ -50,22 +51,22 @@ export interface AcceptedRequestContact {
 export class BloodRequestService {
 
   private apiUrl =
-    'http://localhost:8081/BloodDonorConnect/blood-request';
+    `${API_BASE_URL}/blood-request`;
 
   private receivedRequestsUrl =
-    'http://localhost:8081/BloodDonorConnect/received-blood-requests';
+    `${API_BASE_URL}/received-blood-requests`;
 
   private updateStatusUrl =
-    'http://localhost:8081/BloodDonorConnect/update-blood-request-status';
+    `${API_BASE_URL}/update-blood-request-status`;
 
   private sentRequestsUrl =
-    'http://localhost:8081/BloodDonorConnect/sent-blood-requests';
+    `${API_BASE_URL}/sent-blood-requests`;
 
   private acceptedRequestContactUrl =
-    'http://localhost:8081/BloodDonorConnect/accepted-request-contact';
+    `${API_BASE_URL}/accepted-request-contact`;
 
   private updateContactPermissionUrl =
-    'http://localhost:8081/BloodDonorConnect/update-request-contact-permission';
+    `${API_BASE_URL}/update-request-contact-permission`;
 
   constructor(private http: HttpClient) {}
 

@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../config/api.config';
 
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
@@ -21,10 +22,10 @@ export interface DonorContact {
 export class FindDonorsService {
 
   private apiUrl =
-    'http://localhost:8081/BloodDonorConnect/find-donors';
+    `${API_BASE_URL}/find-donors`;
 
   private contactUrl =
-    'http://localhost:8081/BloodDonorConnect/donor-contact';
+    `${API_BASE_URL}/donor-contact`;
 
   constructor(private http: HttpClient) {}
 

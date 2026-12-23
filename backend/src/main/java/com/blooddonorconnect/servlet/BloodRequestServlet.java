@@ -34,7 +34,7 @@ public class BloodRequestServlet extends HttpServlet {
 
         response.setHeader(
             "Access-Control-Allow-Origin",
-            "http://localhost:4200"
+            AppConfig.FRONTEND_ORIGIN
         );
 
         response.setHeader(
@@ -83,7 +83,7 @@ public class BloodRequestServlet extends HttpServlet {
         );
 
         // Verify request origin
-        if (!"http://localhost:4200".equals(
+        if (!AppConfig.FRONTEND_ORIGIN.equals(
                 request.getHeader("Origin"))) {
 
             response.setStatus(403);

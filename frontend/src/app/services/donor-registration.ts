@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../config/api.config';
 
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
@@ -8,7 +9,7 @@ import { Observable } from 'rxjs';
 })
 export class DonorRegistrationService {
 
-  private apiUrl = 'http://localhost:8081/BloodDonorConnect/register';
+  private apiUrl = `${API_BASE_URL}/register`;
 
   constructor(private http: HttpClient) {}
 

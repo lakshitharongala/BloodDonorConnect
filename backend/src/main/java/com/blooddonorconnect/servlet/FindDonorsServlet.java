@@ -29,7 +29,7 @@ public class FindDonorsServlet extends HttpServlet {
 
         response.setHeader(
             "Access-Control-Allow-Origin",
-            "http://localhost:4200"
+            AppConfig.FRONTEND_ORIGIN
         );
 
         response.setHeader(

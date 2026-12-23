@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../config/api.config';
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -30,22 +31,22 @@ export interface UpdateDonorProfile {
 export class DonorProfileService {
 
   private apiUrl =
-    'http://localhost:8081/BloodDonorConnect/profile';
+    `${API_BASE_URL}/profile`;
 
   private availabilityUrl =
-    'http://localhost:8081/BloodDonorConnect/availability';
+    `${API_BASE_URL}/availability`;
 
   private updateProfileUrl =
-    'http://localhost:8081/BloodDonorConnect/update-profile';
+    `${API_BASE_URL}/update-profile`;
 
   private contactPreferenceUrl =
-    'http://localhost:8081/BloodDonorConnect/contact-preference';
+    `${API_BASE_URL}/contact-preference`;
 
   private liveLocationUrl =
-    'http://localhost:8081/BloodDonorConnect/update-live-location';
+    `${API_BASE_URL}/update-live-location`;
 
   private logoutUrl =
-    'http://localhost:8081/BloodDonorConnect/logout';
+    `${API_BASE_URL}/logout`;
 
   constructor(private http: HttpClient) {}
 
